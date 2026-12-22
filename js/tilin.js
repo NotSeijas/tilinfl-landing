@@ -40,7 +40,7 @@ function agregar(linea) {
   guardar("tilin-pedido", JSON.stringify(pedido));
   pintarPedido(true);
   avisar("Agregado a tu pedido");
-  Mascota.decir("¡Guau! Ya está en tu pedido.", "salta");
+  Mascota.decir("¡Guau! Ya está en tu pedido. ¡Qué buen regalo!", "salta");
 }
 
 // Promo media docena: desde 6 unidades del mismo tamaño, cada unidad suelta pasa al precio promo.
@@ -396,19 +396,19 @@ function avisar(texto) {
 const Mascota = (() => {
   let el, globo, timer, listo = false;
   const FRASES_TOQUE = [
-    "¡Hola! Soy Tilín. Una pastilla y 3 meses sin pulgas.",
+    "¡Jo, jo, jo! Soy Tilín. Una pastilla y 3 meses sin pulgas.",
     "Si no sabes la dosis, mueve la barra de peso.",
-    "¡Me encanta que me rasquen la panza!",
-    "El pack de 6 sale más barato por unidad.",
-    "¿Dudas? Escríbenos por WhatsApp.",
+    "Esta Navidad pedí una sola cosa: ¡cero pulgas!",
+    "El pack de 6 sale más barato por unidad. Alcanza para regalar.",
+    "¿Dudas? Escríbenos por WhatsApp, también en fiestas.",
   ];
   let iToque = 0;
   const SECCIONES = {
-    elegir: "Dime cuánto pesa tu perro y te digo cuál es.",
-    pack360: "El Pack 360° protege por dentro y por fuera.",
-    matax: "Esto es para la casa, no para mí.",
+    elegir: "Dime cuánto pesa tu perro y te digo qué regalo le toca.",
+    pack360: "El Pack 360° es el regalo completo: por dentro y por fuera.",
+    matax: "Esto es para la casa, que la cena de Nochebuena quede limpia.",
     opiniones: "Mira lo que dicen mis amigos.",
-    envios: "Llegamos a todo el Perú.",
+    envios: "Llegamos a todo el Perú, como Papá Noel.",
   };
   const dichas = new Set();
 
@@ -417,7 +417,7 @@ const Mascota = (() => {
     el.type = "button";
     el.className = "mascota";
     el.setAttribute("aria-label", "Tilín, la mascota. Tócalo para un consejo");
-    el.innerHTML = `<span class="mascota-globo" role="status" aria-live="polite"></span><span class="mascota-cuerpo"><img src="images/mascota.webp" alt="" width="336" height="481"></span>`;
+    el.innerHTML = `<span class="mascota-globo" role="status" aria-live="polite"></span><span class="mascota-cuerpo"><img src="images/mascota.webp" alt="" width="336" height="481"><svg class="gorro" viewBox="0 0 120 92"><use href="#i-gorro"/></svg></span>`;
     document.body.appendChild(el);
     globo = el.querySelector(".mascota-globo");
     el.addEventListener("click", () => decir(FRASES_TOQUE[iToque++ % FRASES_TOQUE.length], "salta"));
@@ -448,7 +448,7 @@ const Mascota = (() => {
     requestAnimationFrame(() => el.classList.add("entra"));
     setTimeout(() => {
       listo = true;
-      decir("¡Hola! Soy Tilín. Tócame si necesitas ayuda.", "salta");
+      decir("¡Feliz Navidad! Soy Tilín. Tócame si necesitas ayuda.", "salta");
       vigilarSecciones();
     }, 900);
   }
@@ -509,6 +509,65 @@ function contarDias() {
   requestAnimationFrame(paso);
 }
 
+// ── Navidad: nieve que cae y cuenta regresiva ─────────────
+function initNieve() {
+  const c = $("nieve");
+  if (!c || sinMovimiento || !c.getContext) return;
+  const ctx = c.getContext("2d");
+  let w, h, copos = [], corriendo = true;
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const medir = () => {
+    w = innerWidth; h = innerHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = w < 720 ? 28 : 55;
+    copos = Array.from({ length: n }, () => nuevo(true));
+  };
+  const nuevo = (alAzar) => ({
+    x: Math.random() * w, y: alAzar ? Math.random() * h : -10,
+    r: 1.4 + Math.random() * 2.8, v: 0.35 + Math.random() * 0.8,
+    f: Math.random() * Math.PI * 2, a: 0.4 + Math.random() * 0.6,
+  });
+  const dibujar = () => {
+    if (!corriendo) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of copos) {
+      p.y += p.v; p.f += 0.012; p.x += Math.sin(p.f) * 0.45;
+      if (p.y > h + 10) Object.assign(p, nuevo(false));
+      ctx.globalAlpha = p.a;
+      ctx.fillStyle = "rgba(120, 160, 180, 0.35)";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(dibujar);
+  };
+  medir();
+  addEventListener("resize", medir);
+  document.addEventListener("visibilitychange", () => {
+    const antes = corriendo;
+    corriendo = !document.hidden;
+    if (corriendo && !antes) requestAnimationFrame(dibujar);
+  });
+  requestAnimationFrame(dibujar);
+}
+
+function initCuentaNavidad() {
+  const el = $("cuenta-navidad")?.querySelector("span");
+  if (!el) return;
+  const hoy = new Date();
+  const m = hoy.getMonth(), d = hoy.getDate();
+  let texto = "Edición navideña";
+  if (m === 11 && d < 24) {
+    const faltan = 25 - d;
+    texto = `Faltan ${faltan} días para Navidad`;
+  } else if (m === 11 && d === 24) texto = "¡Hoy es Nochebuena!";
+  else if (m === 11 && d === 25) texto = "¡Feliz Navidad!";
+  else if (m === 11) texto = "¡Felices fiestas! Que el 2027 empiece sin pulgas";
+  else if (m === 0 && d <= 6) texto = "¡Feliz 2027!";
+  el.textContent = texto;
+}
+
 // ── Pantalla de carga ───────────────────────────────────────
 function initCarga(alTerminar) {
   const carga = $("carga");
@@ -540,6 +599,7 @@ function rutear() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initCalendario();
+  initCuentaNavidad();
   initSelector();
   pintarPack();
   pintarMatax();
@@ -561,6 +621,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCarga(() => {
     initRevela();
     initVideos();
+    initNieve();
     Mascota.iniciar();
     rutear();
   });

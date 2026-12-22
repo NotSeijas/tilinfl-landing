@@ -255,19 +255,19 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&family=Onest:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&family=Onest:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,800&display=swap"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="css/tilin.css?v=20261112" />
+    <link rel="stylesheet" href="css/tilin.css?v=20261222" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/images/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-    <meta name="theme-color" content="#fbf7f2" />
+    <meta name="theme-color" content="#0f3a2a" />
     <link rel="preload" as="image" href="images/tilin-mediano.webp" />
 
     <script>
@@ -306,27 +306,35 @@
       <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
       <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-gorro" viewBox="0 0 120 92"><path d="M16 70C20 38 46 8 82 10c14 1 24 10 22 26-6-5-14-5-18 2 2 13 8 23 16 32z" fill="#c8162f" stroke="#0a2219" stroke-width="4" stroke-linejoin="round"/><path d="M40 30c8-10 22-15 34-14" fill="none" stroke="#ff5a6c" stroke-width="5" stroke-linecap="round" opacity=".7"/><rect x="6" y="62" width="104" height="24" rx="12" fill="#fff" stroke="#0a2219" stroke-width="4"/><circle cx="104" cy="38" r="12" fill="#fff" stroke="#0a2219" stroke-width="4"/></symbol>
+      <symbol id="i-lazo" viewBox="0 0 64 40"><g stroke="#0a2219" stroke-width="3" stroke-linejoin="round"><path d="M32 20C22 2 4 2 6 14c2 10 16 10 26 6z" fill="#f6c445"/><path d="M32 20C42 2 60 2 58 14c-2 10-16 10-26 6z" fill="#f6c445"/><path d="M30 22l-10 16 8-2 4 4 2-18zM34 22l10 16-8-2-4 4-2-18z" fill="#e0a51f"/><circle cx="32" cy="20" r="6" fill="#f6c445"/></g></symbol>
+      <symbol id="i-estrella" viewBox="0 0 24 24"><path d="M12 2.5l2.8 6 6.6.7-4.9 4.5 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5L2.6 9.2l6.6-.7z" fill="currentColor"/></symbol>
+      <symbol id="i-copo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></g></symbol>
       <symbol id="i-libro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></g></symbol>
     </svg>
 
     <!-- ══ Pantalla de carga ══════════════════════════════════════ -->
     <div id="carga" aria-hidden="true">
+      <div class="nieve-carga"></div>
       <div class="escena-carga">
         <div class="onda"></div>
-        <div class="escudo">
-          <svg viewBox="0 0 120 136"><path d="M60 4l50 18v38c0 33-21 60-50 72C31 120 10 93 10 60V22z" class="escudo-fondo"/><path d="M60 16l39 14v30c0 26-16 48-39 58-23-10-39-32-39-58V30z" class="escudo-borde"/></svg>
+        <div class="bola">
+          <svg viewBox="0 0 100 140"><path d="M50 -60V20" stroke="#f6c445" stroke-width="2"/><rect x="37" y="16" width="26" height="16" rx="3" fill="#f6c445" stroke="#0a2219" stroke-width="3"/><circle cx="50" cy="84" r="46" fill="#c8162f" stroke="#0a2219" stroke-width="3"/><path d="M14 74c22 10 50 10 72 0" fill="none" stroke="#f6c445" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/><ellipse cx="34" cy="62" rx="9" ry="13" fill="#fff" opacity=".35" transform="rotate(30 34 62)"/></svg>
           <span><b>3</b>meses</span>
         </div>
         <p class="picazon">¡Qué picazón!</p>
-        <div class="perro"><img src="images/mascota.webp" alt="" /></div>
+        <div class="perro"><img src="images/mascota.webp" alt="" /><svg class="gorro" viewBox="0 0 120 92"><use href="#i-gorro" /></svg></div>
+        <div class="regalo"><span class="regalo-caja"></span><span class="regalo-tapa"></span></div>
         <div class="pastilla"><i></i></div>
-        <span class="pulga" style="--px:-92px;--py:-40px;--fx:-260px;--fy:-220px;--d:0ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:78px;--py:-70px;--fx:240px;--fy:-260px;--d:90ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:-60px;--py:30px;--fx:-300px;--fy:80px;--d:40ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:96px;--py:20px;--fx:300px;--fy:40px;--d:140ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:-20px;--py:-96px;--fx:-60px;--fy:-320px;--d:60ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:40px;--py:64px;--fx:140px;--fy:300px;--d:120ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:-104px;--py:70px;--fx:-280px;--fy:260px;--d:20ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:10px;--py:-20px;--fx:40px;--fy:-300px;--d:100ms"><svg><use href="#i-pulga" /></svg></span>
+        <span class="pulga" style="--px:-92px;--py:-40px;--fx:-260px;--fy:-220px;--d:0ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:78px;--py:-70px;--fx:240px;--fy:-260px;--d:90ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:-60px;--py:30px;--fx:-300px;--fy:80px;--d:40ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:96px;--py:20px;--fx:300px;--fy:40px;--d:140ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:-20px;--py:-96px;--fx:-60px;--fy:-320px;--d:60ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:-104px;--py:70px;--fx:-280px;--fy:260px;--d:20ms"><svg><use href="#i-pulga" /></svg></span><span class="pulga" style="--px:10px;--py:-20px;--fx:40px;--fy:-300px;--d:100ms"><svg><use href="#i-pulga" /></svg></span>
       </div>
       <div class="carga-marca">
         <p class="carga-logo">TILÍN <span>FL</span></p>
-        <p class="carga-lema">Chau pulgas. Por tres meses.</p>
+        <p class="carga-lema">Feliz Navidad, sin pulgas.</p>
       </div>
     </div>
+
+    <canvas id="nieve" aria-hidden="true"></canvas>
 
     <!-- ══ Cabecera ═══════════════════════════════════════════════ -->
     <header class="cabecera" id="cabecera">
@@ -364,21 +372,24 @@
     </nav>
 
     <main>
+      <div class="guirnalda-wrap" aria-hidden="true"><svg class="guirnalda" viewBox="0 0 1200 60" ><path d="M0 10 Q75 44 150 10 Q225 44 300 10 Q375 44 450 10 Q525 44 600 10 Q675 44 750 10 Q825 44 900 10 Q975 44 1050 10 Q1125 44 1200 10" fill="none" stroke="#1d3b2f" stroke-width="2.5"/><g transform="translate(30.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:0" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(75.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:1" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(120.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:2" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(180.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:3" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g><g transform="translate(225.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:4" cx="0" cy="13" rx="6" ry="9" fill="#5fb8ff"/></g><g transform="translate(270.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:5" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(330.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:6" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(375.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:7" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(420.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:8" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g><g transform="translate(480.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:9" cx="0" cy="13" rx="6" ry="9" fill="#5fb8ff"/></g><g transform="translate(525.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:10" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(570.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:11" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(630.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:12" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(675.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:13" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g><g transform="translate(720.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:14" cx="0" cy="13" rx="6" ry="9" fill="#5fb8ff"/></g><g transform="translate(780.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:15" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(825.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:16" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(870.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:17" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(930.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:18" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g><g transform="translate(975.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:19" cx="0" cy="13" rx="6" ry="9" fill="#5fb8ff"/></g><g transform="translate(1020.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:20" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(1080.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:21" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(1125.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:22" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(1170.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:23" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g></svg></div>
       <!-- ══ Portada ════════════════════════════════════════════════ -->
       <section class="portada" id="inicio">
         <div class="portada-texto">
+          <p class="cuenta-navidad aparece" id="cuenta-navidad"><svg><use href="#i-estrella" /></svg> <span>Edición navideña</span></p>
           <h1 class="titulo">
-            <span class="linea pegatina"><span>Chau</span></span>
-            <span class="linea pegatina"><span>pulgas,</span></span>
-            <span class="linea bajo"><span>por tres meses.</span></span>
+            <span class="linea pegatina"><span>Navidad</span></span>
+            <span class="linea pegatina"><span>sin pulgas,</span></span>
+            <span class="linea bajo"><span>regálale tres meses.</span></span>
           </h1>
           <p class="portada-bajada aparece">
             Una pastilla masticable de Tilin FL protege a tu perro de pulgas,
-            garrapatas y ácaros durante 90 días. Formulada por el
-            Dr.&nbsp;Augusto Durand, con silimarina para cuidar su hígado.
+            garrapatas y ácaros durante 90 días. El regalo para el que siempre
+            te espera en la puerta. Fórmula del Dr.&nbsp;Augusto Durand, con
+            silimarina para cuidar su hígado.
           </p>
           <div class="portada-botones aparece">
-            <a href="#elegir" class="btn btn-principal">Elegir según su peso</a>
+            <a href="#elegir" class="btn btn-principal"><svg><use href="#i-estrella" /></svg> Elegir su regalo</a>
             <a href="catalogo/" class="enlace-catalogo"><svg><use href="#i-libro" /></svg> Ver catálogo</a>
           </div>
         </div>
@@ -387,22 +398,25 @@
           <div class="abanico" id="abanico">
             <button type="button" class="caja caja-p" data-peso="7" aria-label="Tilin FL Pequeño, perros de 4.5 a 10 kg">
               <img src="images/tilin-pequeno.webp" alt="" width="620" height="1386" />
+              <svg class="lazo" viewBox="0 0 64 40"><use href="#i-lazo" /></svg>
             </button>
             <button type="button" class="caja caja-g" data-peso="30" aria-label="Tilin FL Grande, perros de 20 a 40 kg">
               <img src="images/tilin-grande.webp" alt="" width="606" height="1340" />
+              <svg class="lazo" viewBox="0 0 64 40"><use href="#i-lazo" /></svg>
             </button>
             <button type="button" class="caja caja-m" data-peso="15" aria-label="Tilin FL Mediano, perros de 10 a 20 kg">
               <img src="images/tilin-mediano.webp" alt="" width="571" height="1312" />
+              <svg class="lazo" viewBox="0 0 64 40"><use href="#i-lazo" /></svg>
             </button>
           </div>
           <div class="calendario" id="calendario">
-            <p class="cal-titulo"><b id="cal-dias">90</b> <span>días protegido<br />con una sola pastilla</span></p>
+            <p class="cal-titulo"><b id="cal-dias">90</b> <span>días de regalo<br />con una sola pastilla</span></p>
             <div class="cal-meses" aria-hidden="true">
               <div class="mes"><span>Mes 1</span><div class="dias"></div></div>
               <div class="mes"><span>Mes 2</span><div class="dias"></div></div>
               <div class="mes"><span>Mes 3</span><div class="dias"></div></div>
             </div>
-            <p class="cal-pie">El día 90 le toca la siguiente. Así de simple.</p>
+            <p class="cal-pie">Si se la das esta Navidad, le toca la siguiente a fines de marzo.</p>
           </div>
           <img class="sello" src="images/plop-sello.webp" alt="Un producto del Dr. Plop" width="338" height="333" />
         </div>
@@ -411,8 +425,8 @@
       <!-- ══ Selector por peso ═════════════════════════════════════ -->
       <section class="elegir" id="elegir" aria-labelledby="elegir-titulo">
         <div class="elegir-cabeza">
-          <h2 id="elegir-titulo">¿Cuánto pesa tu perro?</h2>
-          <p>Mueve la barra y te mostramos la presentación exacta.</p>
+          <h2 id="elegir-titulo">¿Cuánto pesa tu engreído?</h2>
+          <p>Mueve la barra y te decimos qué regalo le toca.</p>
         </div>
 
         <div class="elegir-cuerpo">
@@ -461,8 +475,8 @@
           <img src="images/tilin-pack360.webp" alt="Cajas del Pack Tilin FL 360°" width="1000" height="892" loading="lazy" />
         </div>
         <div class="pack-texto">
-          <h2 id="pack-titulo">Pack 360°: por dentro y por fuera.</h2>
-          <p>La antipulgas de siempre más pastillas antiparasitarias internas. Protección completa hasta por 3 meses.</p>
+          <h2 id="pack-titulo">Pack 360°: el regalo completo.</h2>
+          <p>La antipulgas de siempre más pastillas antiparasitarias internas. Protegido por dentro y por fuera hasta por 3 meses.</p>
 
           <ol class="pasos">
             <li><span><b>Por la mañana</b> la pastilla antipulgas, en ayunas.</span></li>
@@ -477,15 +491,15 @@
       <!-- ══ Matax ═════════════════════════════════════════════════ -->
       <section class="matax" id="matax" aria-labelledby="matax-titulo">
         <div class="matax-cabeza">
-          <h2 id="matax-titulo">Matax, para la casa.</h2>
-          <p>Spray contra cucarachas y hormigas, del mismo laboratorio.</p>
+          <h2 id="matax-titulo">Matax, para la casa en fiestas.</h2>
+          <p>Que ni cucarachas ni hormigas lleguen a la cena de Nochebuena. Del mismo laboratorio.</p>
         </div>
         <div class="matax-lista" id="matax-lista"></div>
       </section>
 
       <!-- ══ El doctor ════════════════════════════════════════════ -->
       <section class="doctor" id="doctor" aria-labelledby="doctor-titulo">
-        <img src="images/imgDocPix.png" alt="Ilustración del Dr. Augusto Durand, el Dr. Plop" width="396" height="428" loading="lazy" />
+        <div class="doctor-foto"><img src="images/imgDocPix.png" alt="Ilustración del Dr. Augusto Durand, el Dr. Plop" width="396" height="428" loading="lazy" /><svg class="gorro" viewBox="0 0 120 92"><use href="#i-gorro" /></svg></div>
         <div>
           <h2 id="doctor-titulo">Dr. Augusto Durand</h2>
           <p>Más de 25 años desarrollando productos para la salud animal. Creador de las marcas Plop, Tilin y Matax.</p>
@@ -544,7 +558,7 @@
       <!-- ══ Contacto ═════════════════════════════════════════════ -->
       <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
         <div class="contacto-texto">
-          <h2 id="contacto-titulo">¿Dudas con la dosis? Escríbenos.</h2>
+          <h2 id="contacto-titulo">¿Dudas con la dosis? Escríbenos, también en fiestas.</h2>
           <div class="contacto-botones">
             <a href="https://wa.me/51969382661" target="_blank" rel="noopener" class="btn btn-principal"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
             <a href="https://www.facebook.com/tilinflperu" target="_blank" rel="noopener" class="redes" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
@@ -567,6 +581,7 @@
 
     <footer class="pie">
       <div class="pie-corre" aria-hidden="true"><img src="images/perrito.gif" alt="" width="200" height="200" loading="lazy" /></div>
+      <p class="pie-deseo">¡Feliz Navidad y próspero 2027!</p>
       <p>© 2026 Corporación Plop · Dr. Augusto Durand · Hecho en Perú</p>
     </footer>
 
@@ -602,6 +617,6 @@
       </div>
     </aside>
 
-    <script src="js/tilin.js?v=20261112" defer></script>
+    <script src="js/tilin.js?v=20261222" defer></script>
   </body>
 </html>
