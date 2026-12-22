@@ -341,10 +341,16 @@ function pintarMatax() {
 
 // ── Opiniones ───────────────────────────────────────────────
 function initOpiniones() {
-  const pista = $("pista");
-  const paso = () => pista.querySelector("li").getBoundingClientRect().width + 12;
-  $("op-ant").onclick = () => pista.scrollBy({ left: -paso(), behavior: "smooth" });
-  $("op-sig").onclick = () => pista.scrollBy({ left: paso(), behavior: "smooth" });
+  const muro = $("pista");
+  const btn = $("ver-mas");
+  if (!muro || !btn) return;
+  btn.addEventListener("click", () => {
+    const abrir = !muro.classList.contains("abierto");
+    muro.classList.toggle("abierto", abrir);
+    btn.setAttribute("aria-expanded", String(abrir));
+    btn.textContent = abrir ? "Ver menos" : "Ver más opiniones";
+    if (!abrir) $("opiniones").scrollIntoView({ behavior: sinMovimiento ? "auto" : "smooth" });
+  });
 }
 
 // ── Menú, cabecera y abanico ────────────────────────────────
@@ -494,11 +500,20 @@ function initCalendario() {
       d.appendChild(i);
     }
   });
+  const cal = $("calendario");
+  if (sinMovimiento || !("IntersectionObserver" in window)) { cal.classList.add("llena"); return; }
+  const obs = new IntersectionObserver((ents) => {
+    if (!ents[0].isIntersecting || !document.body.classList.contains("listo")) return;
+    cal.classList.add("llena");
+    contarDias();
+    obs.disconnect();
+  }, { threshold: 0.4 });
+  initCalendario.observar = () => obs.observe(cal);
 }
 function contarDias() {
   const b = $("cal-dias");
   if (!b || sinMovimiento) return;
-  const espera = 520, dura = 90 * DIA_MS;
+  const espera = 200, dura = 90 * DIA_MS;
   const t0 = performance.now();
   b.textContent = "0";
   const paso = (t) => {
@@ -581,7 +596,7 @@ function initCarga(alTerminar) {
     setTimeout(() => {
       carga.classList.add("sale");
       document.body.classList.remove("cargando");
-      setTimeout(() => { document.body.classList.add("listo"); contarDias(); }, sinMovimiento ? 0 : 320);
+      setTimeout(() => { document.body.classList.add("listo"); initCalendario.observar?.(); }, sinMovimiento ? 0 : 320);
       setTimeout(() => { carga.classList.add("fuera"); alTerminar(); }, sinMovimiento ? 0 : 820);
       try { sessionStorage.setItem("tilin-visto", "1"); } catch (_) {}
     }, Math.max(0, minimo - (performance.now() - t0)));

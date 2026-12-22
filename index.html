@@ -262,7 +262,7 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <link rel="stylesheet" href="css/tilin.css?v=20261222" />
+    <link rel="stylesheet" href="css/tilin.css?v=20261222b" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/images/icon-192.png" type="image/png" sizes="192x192" />
@@ -338,34 +338,38 @@
 
     <!-- ══ Cabecera ═══════════════════════════════════════════════ -->
     <header class="cabecera" id="cabecera">
+      <div class="cabecera-izq">
+        <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+          <i></i><i></i>
+        </button>
+        <nav class="nav" aria-label="Secciones">
+          <a href="#elegir">Arma su regalo</a>
+          <a href="#mas">Más regalos</a>
+          <a href="#opiniones">Opiniones</a>
+        </nav>
+      </div>
       <a href="#inicio" class="logo" aria-label="Tilin FL, ir al inicio">
         <img src="images/logo-tilin.webp" alt="Tilin FL" width="560" height="286" />
         <span>Tilin FL</span>
       </a>
-      <nav class="nav" aria-label="Secciones">
-        <a href="#elegir">Elegir dosis</a>
-        <a href="#pack360">Pack 360°</a>
-        <a href="#matax">Matax</a>
-        <a href="#opiniones">Opiniones</a>
-        <a href="catalogo/">Catálogo</a>
-      </nav>
       <div class="cabecera-acciones">
+        <nav class="nav" aria-label="Más secciones">
+          <a href="#envios">Envíos</a>
+          <a href="catalogo/">Catálogo</a>
+        </nav>
         <button class="btn-pedido" id="abrir-pedido" type="button" aria-label="Abrir tu pedido">
           <svg><use href="#i-bolsa" /></svg>
           <span class="txt">Pedido</span>
           <span class="contador" aria-live="polite">0</span>
         </button>
-        <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-          <i></i><i></i>
-        </button>
       </div>
     </header>
 
     <nav class="menu" id="menu" aria-label="Menú" aria-hidden="true">
-      <a href="#elegir">Elegir dosis</a>
+      <a href="#elegir">Arma su regalo</a>
+      <a href="#mas">Más regalos</a>
       <a href="#pack360">Pack 360°</a>
       <a href="#matax">Matax</a>
-      <a href="#doctor">El doctor</a>
       <a href="#opiniones">Opiniones</a>
       <a href="#envios">Envíos</a>
       <a href="catalogo/">Catálogo</a>
@@ -373,28 +377,38 @@
 
     <main>
       <div class="guirnalda-wrap" aria-hidden="true"><svg class="guirnalda" viewBox="0 0 1200 60" ><path d="M0 10 Q75 44 150 10 Q225 44 300 10 Q375 44 450 10 Q525 44 600 10 Q675 44 750 10 Q825 44 900 10 Q975 44 1050 10 Q1125 44 1200 10" fill="none" stroke="#1d3b2f" stroke-width="2.5"/><g transform="translate(30.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:0" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(75.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:1" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(120.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:2" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(180.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:3" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g><g transform="translate(225.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:4" cx="0" cy="13" rx="6" ry="9" fill="#5fb8ff"/></g><g transform="translate(270.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:5" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(330.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:6" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(375.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:7" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(420.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:8" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g><g transform="translate(480.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:9" cx="0" cy="13" rx="6" ry="9" fill="#5fb8ff"/></g><g transform="translate(525.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:10" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(570.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:11" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(630.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:12" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(675.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:13" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g><g transform="translate(720.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:14" cx="0" cy="13" rx="6" ry="9" fill="#5fb8ff"/></g><g transform="translate(780.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:15" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(825.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:16" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(870.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:17" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(930.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:18" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g><g transform="translate(975.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:19" cx="0" cy="13" rx="6" ry="9" fill="#5fb8ff"/></g><g transform="translate(1020.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:20" cx="0" cy="13" rx="6" ry="9" fill="#ff3b4e"/></g><g transform="translate(1080.0 20.9) rotate(12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:21" cx="0" cy="13" rx="6" ry="9" fill="#f6c445"/></g><g transform="translate(1125.0 27.0) rotate(-0)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:22" cx="0" cy="13" rx="6" ry="9" fill="#3fd17f"/></g><g transform="translate(1170.0 20.9) rotate(-12)"><rect x="-3.5" y="-1" width="7" height="7" rx="1.5" fill="#1d3b2f"/><ellipse class="luz" style="--k:23" cx="0" cy="13" rx="6" ry="9" fill="#ffffff"/></g></svg></div>
-      <!-- ══ Portada ════════════════════════════════════════════════ -->
+
+      <!-- ══ Portada: titular centrado y el árbol con los regalos ══ -->
       <section class="portada" id="inicio">
-        <div class="portada-texto">
-          <p class="cuenta-navidad aparece" id="cuenta-navidad"><svg><use href="#i-estrella" /></svg> <span>Edición navideña</span></p>
-          <h1 class="titulo">
-            <span class="linea pegatina"><span>Navidad</span></span>
-            <span class="linea pegatina"><span>sin pulgas,</span></span>
-            <span class="linea bajo"><span>regálale tres meses.</span></span>
-          </h1>
-          <p class="portada-bajada aparece">
+        <p class="cuenta-navidad aparece" id="cuenta-navidad"><svg><use href="#i-estrella" /></svg> <span>Edición navideña</span></p>
+        <h1 class="titulo">
+          <span class="linea pegatina"><span>Navidad</span></span>
+          <span class="linea pegatina"><span>sin pulgas,</span></span>
+          <span class="linea bajo"><span>regálale tres meses.</span></span>
+        </h1>
+
+        <div class="portada-texto aparece">
+          <p class="portada-bajada">
             Una pastilla masticable de Tilin FL protege a tu perro de pulgas,
             garrapatas y ácaros durante 90 días. El regalo para el que siempre
-            te espera en la puerta. Fórmula del Dr.&nbsp;Augusto Durand, con
-            silimarina para cuidar su hígado.
+            te espera en la puerta.
           </p>
-          <div class="portada-botones aparece">
+          <div class="portada-botones">
             <a href="#elegir" class="btn btn-principal"><svg><use href="#i-estrella" /></svg> Elegir su regalo</a>
             <a href="catalogo/" class="enlace-catalogo"><svg><use href="#i-libro" /></svg> Ver catálogo</a>
           </div>
         </div>
 
-        <div class="portada-visual">
+        <div class="escenario">
+          <svg class="arbol" viewBox="0 0 300 380" aria-hidden="true">
+            <rect x="132" y="326" width="36" height="40" rx="4" fill="#6b3f22" stroke="#0a2219" stroke-width="3"/>
+            <path d="M150 44 222 136h-30l58 92h-34l64 104H34l64-104H64l58-92H92z" fill="#1f6b4a" stroke="#0a2219" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M150 44 222 136h-30l58 92h-34l64 104H150z" fill="#175a3d"/>
+            <path d="M150 44 222 136h-30l58 92h-34l64 104H34l64-104H64l58-92H92z" fill="none" stroke="#0a2219" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M98 118q52 28 110 0M70 204q80 42 166 0M50 292q100 44 200 0" fill="none" stroke="#f6c445" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <circle class="foco" style="--k:0" cx="104" cy="124" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:1" cx="128" cy="132" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:2" cx="152" cy="134" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:3" cx="176" cy="128" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:4" cx="196" cy="118" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:5" cx="82" cy="214" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:6" cx="112" cy="226" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:7" cx="146" cy="232" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:8" cx="180" cy="228" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:9" cx="214" cy="214" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:10" cx="66" cy="300" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:11" cx="104" cy="312" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:12" cx="150" cy="318" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:13" cx="196" cy="312" r="3.2" fill="#ffe9a0"/><circle class="foco" style="--k:14" cx="236" cy="300" r="3.2" fill="#ffe9a0"/><circle class="adorno" style="--k:0" cx="150" cy="92" r="11" fill="#c8162f" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:1" cx="118" cy="150" r="9" fill="#f6c445" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:2" cx="178" cy="140" r="9" fill="#fff" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:3" cx="196" cy="176" r="11" fill="#c8162f" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:4" cx="98" cy="200" r="9" fill="#c8162f" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:5" cx="150" cy="196" r="9" fill="#f6c445" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:6" cx="212" cy="232" r="11" fill="#f6c445" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:7" cx="84" cy="250" r="9" fill="#fff" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:8" cx="128" cy="246" r="9" fill="#c8162f" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:9" cx="176" cy="262" r="11" fill="#fff" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:10" cx="232" cy="272" r="9" fill="#c8162f" stroke="#0a2219" stroke-width="2.5"/><circle class="adorno" style="--k:11" cx="60" cy="282" r="9" fill="#f6c445" stroke="#0a2219" stroke-width="2.5"/>
+            <path class="punta" d="M150 4l10 21 23 2-17 16 5 23-21-12-21 12 5-23-17-16 23-2z" fill="#f6c445" stroke="#0a2219" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
           <div class="abanico" id="abanico">
             <button type="button" class="caja caja-p" data-peso="7" aria-label="Tilin FL Pequeño, perros de 4.5 a 10 kg">
               <img src="images/tilin-pequeno.webp" alt="" width="620" height="1386" />
@@ -409,28 +423,46 @@
               <svg class="lazo" viewBox="0 0 64 40"><use href="#i-lazo" /></svg>
             </button>
           </div>
-          <div class="calendario" id="calendario">
-            <p class="cal-titulo"><b id="cal-dias">90</b> <span>días de regalo<br />con una sola pastilla</span></p>
-            <div class="cal-meses" aria-hidden="true">
-              <div class="mes"><span>Mes 1</span><div class="dias"></div></div>
-              <div class="mes"><span>Mes 2</span><div class="dias"></div></div>
-              <div class="mes"><span>Mes 3</span><div class="dias"></div></div>
-            </div>
-            <p class="cal-pie">Si se la das esta Navidad, le toca la siguiente a fines de marzo.</p>
-          </div>
           <img class="sello" src="images/plop-sello.webp" alt="Un producto del Dr. Plop" width="338" height="333" />
+        </div>
+
+        <ul class="promesas aparece">
+          <li><b>1</b><span>pastilla masticable, sin pipetas</span></li>
+          <li><b>3</b><span>meses sin pulgas, garrapatas ni ácaros</span></li>
+          <li><b>24&nbsp;h</b><span>como máximo para llegar en Lima</span></li>
+        </ul>
+      </section>
+
+      <div class="cinta" aria-hidden="true">
+        <div class="cinta-pista">
+          <span>Feliz Navidad <svg><use href="#i-estrella" /></svg> Envío en el día en Lima <svg><use href="#i-estrella" /></svg> A todo el Perú <svg><use href="#i-estrella" /></svg> 3 meses de protección <svg><use href="#i-estrella" /></svg> Fórmula del Dr. Augusto Durand <svg><use href="#i-estrella" /></svg> </span>
+          <span>Feliz Navidad <svg><use href="#i-estrella" /></svg> Envío en el día en Lima <svg><use href="#i-estrella" /></svg> A todo el Perú <svg><use href="#i-estrella" /></svg> 3 meses de protección <svg><use href="#i-estrella" /></svg> Fórmula del Dr. Augusto Durand <svg><use href="#i-estrella" /></svg> </span>
+        </div>
+      </div>
+
+      <!-- ══ 90 días ═════════════════════════════════════════════ -->
+      <section class="noventa" aria-labelledby="noventa-titulo">
+        <div class="calendario" id="calendario">
+          <p class="cal-titulo"><b id="cal-dias">90</b> <span id="noventa-titulo">días de regalo<br />con una sola pastilla</span></p>
+          <div class="cal-meses" aria-hidden="true">
+            <div class="mes"><span>Mes 1</span><div class="dias"></div></div>
+            <div class="mes"><span>Mes 2</span><div class="dias"></div></div>
+            <div class="mes"><span>Mes 3</span><div class="dias"></div></div>
+          </div>
+          <p class="cal-pie">Si se la das esta Navidad, le toca la siguiente a fines de marzo. Con silimarina para cuidar su hígado.</p>
         </div>
       </section>
 
-      <!-- ══ Selector por peso ═════════════════════════════════════ -->
-      <section class="elegir" id="elegir" aria-labelledby="elegir-titulo">
-        <div class="elegir-cabeza">
+      <!-- ══ Arma su regalo: 3 pasos ═════════════════════════════ -->
+      <section class="tienda" id="elegir" aria-labelledby="elegir-titulo">
+        <div class="seccion-cabeza">
+          <p class="sobretitulo">Arma su regalo en 3 pasos</p>
           <h2 id="elegir-titulo">¿Cuánto pesa tu engreído?</h2>
-          <p>Mueve la barra y te decimos qué regalo le toca.</p>
         </div>
 
-        <div class="elegir-cuerpo">
-          <div class="peso">
+        <div class="taller" id="resultado">
+          <div class="paso paso-peso peso">
+            <p class="paso-n"><span>1</span> Su peso</p>
             <output class="peso-numero" id="peso-numero" for="peso" aria-live="polite"><b>15</b><span>kg</span></output>
             <input type="range" id="peso" min="4.5" max="40" step="0.5" value="15" aria-label="Peso de tu perro en kilos" />
             <div class="peso-marcas" aria-hidden="true"><span style="--en:0%">4.5</span><span style="--en:15.49%">10</span><span style="--en:43.66%">20</span><span style="--en:100%">40 kg</span></div>
@@ -441,94 +473,98 @@
             </div>
           </div>
 
-          <div class="resultado" id="resultado">
+          <div class="paso paso-caja">
+            <p class="paso-n"><span>2</span> Su caja</p>
             <div class="resultado-foto">
               <img id="res-img" src="images/tilin-mediano.webp" alt="Caja de Tilin FL Mediano" width="571" height="1312" />
             </div>
-            <div class="resultado-info">
+            <div class="caja-datos">
               <h3 id="res-nombre">Tilin FL Mediano</h3>
               <p class="resultado-rango" id="res-rango">Para perros de 10 a 20 kg</p>
               <dl class="formula">
                 <div><dt>Fluralaner</dt><dd id="res-flu">560 mg</dd></div>
                 <div><dt>Silimarina</dt><dd id="res-sil">100 mg</dd></div>
               </dl>
-
-              <fieldset class="opciones" id="opciones">
-                <legend>¿Cuántas?</legend>
-                <div class="opciones-base" id="opciones-base"></div>
-                <p class="opciones-mayor">Por mayor <span>mismo precio por pastilla, con docenas de regalo</span></p>
-                <div class="opciones-mayor-lista" id="opciones-mayor"></div>
-              </fieldset>
-
-              <button type="button" class="btn btn-principal btn-ancho" id="res-agregar">
-                <svg><use href="#i-bolsa" /></svg> Agregar al pedido
-              </button>
-              <a class="mayor" href="catalogo/">Ver el catálogo completo <svg><use href="#i-flecha" /></svg></a>
             </div>
+          </div>
+
+          <div class="paso paso-cantidad">
+            <p class="paso-n"><span>3</span> ¿Cuántas?</p>
+            <fieldset class="opciones" id="opciones">
+              <legend class="oculto">Cantidad</legend>
+              <div class="opciones-base" id="opciones-base"></div>
+              <p class="opciones-mayor">Por mayor <span>mismo precio por pastilla, con docenas de regalo</span></p>
+              <div class="opciones-mayor-lista" id="opciones-mayor"></div>
+            </fieldset>
+            <button type="button" class="btn btn-principal btn-ancho" id="res-agregar">
+              <svg><use href="#i-bolsa" /></svg> Agregar al pedido
+            </button>
+            <a class="mayor" href="catalogo/">Ver el catálogo completo <svg><use href="#i-flecha" /></svg></a>
           </div>
         </div>
       </section>
 
-      <!-- ══ Pack 360 ══════════════════════════════════════════════ -->
-      <section class="pack" id="pack360" aria-labelledby="pack-titulo">
-        <div class="pack-foto">
-          <img src="images/tilin-pack360.webp" alt="Cajas del Pack Tilin FL 360°" width="1000" height="892" loading="lazy" />
+      <!-- ══ Más regalos: mosaico ════════════════════════════════ -->
+      <section class="mas" id="mas" aria-labelledby="mas-titulo">
+        <div class="seccion-cabeza">
+          <p class="sobretitulo">Más regalos</p>
+          <h2 id="mas-titulo">Para toda la casa, peludos incluidos.</h2>
         </div>
-        <div class="pack-texto">
-          <h2 id="pack-titulo">Pack 360°: el regalo completo.</h2>
-          <p>La antipulgas de siempre más pastillas antiparasitarias internas. Protegido por dentro y por fuera hasta por 3 meses.</p>
+        <div class="mosaico">
+          <article class="tile tile-pack" id="pack360" aria-labelledby="pack-titulo">
+            <div class="pack-foto">
+              <img src="images/tilin-pack360.webp" alt="Cajas del Pack Tilin FL 360°" width="1000" height="892" loading="lazy" />
+            </div>
+            <h3 id="pack-titulo">Pack 360°: el regalo completo.</h3>
+            <p>La antipulgas de siempre más pastillas antiparasitarias internas. Protegido por dentro y por fuera hasta por 3 meses.</p>
+            <ol class="pasos">
+              <li><span><b>Por la mañana</b> la pastilla antipulgas, en ayunas.</span></li>
+              <li><span><b>Por la tarde</b> las antiparasitarias, antes de su comida.</span></li>
+              <li><span><b>Listo:</b> protegido por dentro y por fuera.</span></li>
+            </ol>
+            <ul class="pack-lista" id="pack-lista"></ul>
+          </article>
 
-          <ol class="pasos">
-            <li><span><b>Por la mañana</b> la pastilla antipulgas, en ayunas.</span></li>
-            <li><span><b>Por la tarde</b> las antiparasitarias, antes de su comida.</span></li>
-            <li><span><b>Listo:</b> protegido por dentro y por fuera.</span></li>
-          </ol>
+          <article class="tile tile-matax" id="matax" aria-labelledby="matax-titulo">
+            <h3 id="matax-titulo">Matax, para la casa en fiestas.</h3>
+            <p>Que ni cucarachas ni hormigas lleguen a la cena de Nochebuena. Del mismo laboratorio.</p>
+            <div class="matax-lista" id="matax-lista"></div>
+          </article>
 
-          <ul class="pack-lista" id="pack-lista"></ul>
-        </div>
-      </section>
-
-      <!-- ══ Matax ═════════════════════════════════════════════════ -->
-      <section class="matax" id="matax" aria-labelledby="matax-titulo">
-        <div class="matax-cabeza">
-          <h2 id="matax-titulo">Matax, para la casa en fiestas.</h2>
-          <p>Que ni cucarachas ni hormigas lleguen a la cena de Nochebuena. Del mismo laboratorio.</p>
-        </div>
-        <div class="matax-lista" id="matax-lista"></div>
-      </section>
-
-      <!-- ══ El doctor ════════════════════════════════════════════ -->
-      <section class="doctor" id="doctor" aria-labelledby="doctor-titulo">
-        <div class="doctor-foto"><img src="images/imgDocPix.png" alt="Ilustración del Dr. Augusto Durand, el Dr. Plop" width="396" height="428" loading="lazy" /><svg class="gorro" viewBox="0 0 120 92"><use href="#i-gorro" /></svg></div>
-        <div>
-          <h2 id="doctor-titulo">Dr. Augusto Durand</h2>
-          <p>Más de 25 años desarrollando productos para la salud animal. Creador de las marcas Plop, Tilin y Matax.</p>
-          <p class="pronto">Próximamente: shampoo y spray antipulgas.</p>
-        </div>
-        <figure class="video-deco" data-video>
+          <article class="tile tile-doctor" id="doctor" aria-labelledby="doctor-titulo">
+            <div class="doctor-foto"><img src="images/imgDocPix.png" alt="Ilustración del Dr. Augusto Durand, el Dr. Plop" width="396" height="428" loading="lazy" /><svg class="gorro" viewBox="0 0 120 92"><use href="#i-gorro" /></svg></div>
+            <div class="doctor-texto">
+              <h3 id="doctor-titulo">Dr. Augusto Durand</h3>
+              <p>Más de 25 años desarrollando productos para la salud animal. Creador de las marcas Plop, Tilin y Matax.</p>
+              <p class="pronto">Próximamente: shampoo y spray antipulgas.</p>
+            </div>
+            <figure class="video-deco" data-video>
             <video src="videos/doctor.mp4" poster="videos/doctor.webp" muted loop playsinline preload="none" aria-label="Video del Dr. Augusto Durand explicando Tilin FL"></video>
             <button type="button" class="video-sonido" aria-pressed="false" aria-label="Activar sonido">
               <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="ondas" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="mudo" d="M16 10l5 5M21 10l-5 5"/></g></svg>
             </button>
           </figure>
+          </article>
+        </div>
       </section>
 
-      <!-- ══ Opiniones ════════════════════════════════════════════ -->
+      <!-- ══ Opiniones: muro ═════════════════════════════════════ -->
       <section class="opiniones" id="opiniones" aria-labelledby="opiniones-titulo">
-        <div class="opiniones-cabeza">
+        <div class="opiniones-lado">
+          <p class="sobretitulo">Opiniones</p>
           <h2 id="opiniones-titulo">Lo que dicen quienes ya lo usan.</h2>
-          <div class="flechas">
-            <button type="button" id="op-ant" aria-label="Opiniones anteriores"><svg style="transform:scaleX(-1)"><use href="#i-flecha" /></svg></button>
-            <button type="button" id="op-sig" aria-label="Más opiniones"><svg><use href="#i-flecha" /></svg></button>
-          </div>
-        </div>
-        <ul class="pista" id="pista" tabindex="0" aria-label="Opiniones, desliza para ver más">
-          <li class="pista-video"><figure class="video-deco" data-video>
+          <div class="opiniones-video">
+            <figure class="video-deco" data-video>
             <video src="videos/pisu.mp4" poster="videos/pisu.webp" muted loop playsinline preload="none" aria-label="Pisu Cocina recomienda Tilin FL con su perro"></video>
             <button type="button" class="video-sonido" aria-pressed="false" aria-label="Activar sonido">
               <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="ondas" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="mudo" d="M16 10l5 5M21 10l-5 5"/></g></svg>
             </button>
-          </figure><p><b>Pisu Cocina</b> también confía en Tilin FL</p></li>
+          </figure>
+            <p><b>Pisu Cocina</b> también confía en Tilin FL</p>
+          </div>
+        </div>
+        <div class="opiniones-muro">
+          <ul class="muro" id="pista">
           <li><blockquote>Mi perro tenía muchas pulgas y en menos de una semana desaparecieron por completo. Llevo 2 meses y no ha vuelto ninguna.</blockquote><p><b>María R.</b> Lima · Beagle 12 kg</p></li>
           <li><blockquote>Se la come sin problema mezclada con la comida. Antes con las pipetas era un drama. Muy práctico y efectivo.</blockquote><p><b>Carlos M.</b> San Isidro · Labrador 28 kg</p></li>
           <li><blockquote>Compré el Pack 360 y es excelente. Protección completa interna y externa. Se nota la diferencia con otros productos.</blockquote><p><b>Luisa V.</b> Miraflores · Caniche 7 kg</p></li>
@@ -542,12 +578,14 @@
           <li><blockquote>Compré la docena para mi peluquería canina y mis clientes están muy contentos. Los perros salen protegidos.</blockquote><p><b>Milagros T.</b> San Borja · Peluquería canina</p></li>
           <li><blockquote>Tenía miedo de darle una pastilla por primera vez pero se la comió solita. Sin drama y 3 meses de protección.</blockquote><p><b>Daniela F.</b> Miraflores · Poodle 6 kg</p></li>
           <li><blockquote>Compré para mis dos bulldogs, de 22 y 31 kg. Los dos perfectos. La entrega fue rápida y llegó bien embalado.</blockquote><p><b>Roberto S.</b> San Miguel · 2 Bulldogs</p></li>
-        </ul>
+          </ul>
+          <button type="button" class="btn btn-claro ver-mas" id="ver-mas" aria-expanded="false" aria-controls="pista">Ver más opiniones</button>
+        </div>
       </section>
 
-      <!-- ══ Envíos y pago ════════════════════════════════════════ -->
-      <section class="envios" id="envios" aria-labelledby="envios-titulo">
-        <h2 id="envios-titulo">Te lo enviamos a todo el Perú.</h2>
+      <!-- ══ Envíos y contacto ═══════════════════════════════════ -->
+      <section class="entrega" id="envios" aria-labelledby="envios-titulo">
+        <h2 id="envios-titulo">Te lo llevamos a todo el Perú.</h2>
         <ul class="envios-lista">
           <li><svg><use href="#i-camion" /></svg><b>Despacho de lunes a viernes</b><span>Enviamos a Lima y a provincias.</span></li>
           <li><svg><use href="#i-reloj" /></svg><b>Lima Metropolitana: te llega en el día</b><span>Nunca más de 24 horas. A provincias, de 24 a 48 horas.</span></li>
@@ -555,34 +593,41 @@
         </ul>
       </section>
 
-      <!-- ══ Contacto ═════════════════════════════════════════════ -->
       <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
-        <div class="contacto-texto">
-          <h2 id="contacto-titulo">¿Dudas con la dosis? Escríbenos, también en fiestas.</h2>
-          <div class="contacto-botones">
-            <a href="https://wa.me/51969382661" target="_blank" rel="noopener" class="btn btn-principal"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-            <a href="https://www.facebook.com/tilinflperu" target="_blank" rel="noopener" class="redes" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
-            <a href="https://www.instagram.com/tilinflperu" target="_blank" rel="noopener" class="redes" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
-            <a href="https://www.tiktok.com/@drplop_oficial" target="_blank" rel="noopener" class="redes" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+        <div class="contacto-tarjeta">
+          <div class="contacto-texto">
+            <h2 id="contacto-titulo">¿Dudas con la dosis? Escríbenos, también en fiestas.</h2>
+            <div class="contacto-botones">
+              <a href="https://wa.me/51969382661" target="_blank" rel="noopener" class="btn btn-principal"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+              <a href="https://www.facebook.com/tilinflperu" target="_blank" rel="noopener" class="redes" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+              <a href="https://www.instagram.com/tilinflperu" target="_blank" rel="noopener" class="redes" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+              <a href="https://www.tiktok.com/@drplop_oficial" target="_blank" rel="noopener" class="redes" aria-label="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>
+            </div>
+            <p class="contacto-datos">
+              Corporacionplop2025@hotmail.com<br />
+              Los Olivos: Calle 2 Mz D lote 36, cooperativa Libertad
+            </p>
           </div>
-          <p class="contacto-datos">
-            Corporacionplop2025@hotmail.com<br />
-            Los Olivos: Calle 2 Mz D lote 36, cooperativa Libertad
-          </p>
-        </div>
-        <iframe
+          <iframe
           src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d4883.334364468777!2d-77.08507112493949!3d-12.001998488231324!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTLCsDAwJzA3LjIiUyA3N8KwMDQnNTcuMCJX!5e1!3m2!1ses!2spe!4v1752338710364!5m2!1ses!2spe"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           title="Mapa: Corporación Plop en Los Olivos"
         ></iframe>
+        </div>
       </section>
     </main>
 
     <footer class="pie">
-      <div class="pie-corre" aria-hidden="true"><img src="images/perrito.gif" alt="" width="200" height="200" loading="lazy" /></div>
-      <p class="pie-deseo">¡Feliz Navidad y próspero 2027!</p>
+      <p class="pie-deseo">¡Feliz Navidad<br />y próspero 2027!</p>
+      <nav class="pie-nav" aria-label="Pie de página">
+        <a href="#elegir">Arma su regalo</a>
+        <a href="#mas">Más regalos</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="catalogo/">Catálogo</a>
+      </nav>
       <p>© 2026 Corporación Plop · Dr. Augusto Durand · Hecho en Perú</p>
+      <div class="pie-corre" aria-hidden="true"><img src="images/perrito.gif" alt="" width="200" height="200" loading="lazy" /></div>
     </footer>
 
     <!-- Barra inferior del pedido (celular) -->
@@ -617,6 +662,6 @@
       </div>
     </aside>
 
-    <script src="js/tilin.js?v=20261222" defer></script>
+    <script src="js/tilin.js?v=20261222b" defer></script>
   </body>
 </html>
