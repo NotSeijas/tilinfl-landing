@@ -113,7 +113,6 @@ const NUMEROS = [
   "963195119",
   "967810477",
   "969780198",
-  "969382661",
 ];
 const fmtNum = (n) => `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}`;
 let numeroElegido = "";

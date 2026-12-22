@@ -18,7 +18,7 @@ const MATAX = [
   { nombre: "Matax Mata Cucarachas", texto: "Elimina adultos y larvas e inhibe su reproducción.", img: "images/cucarachas.png", precio: 9.9 },
   { nombre: "Matax Mata Hormigas", texto: "Controla colonias con protección duradera.", img: "images/hormigas.png", precio: 9.9 },
 ];
-const NUMEROS = ["984455040", "963195119", "967810477", "969780198", "969382661"];
+const NUMEROS = ["984455040", "963195119", "967810477", "969780198"];
 
 const $ = (id) => document.getElementById(id);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
