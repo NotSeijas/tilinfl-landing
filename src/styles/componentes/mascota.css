@@ -1,0 +1,126 @@
+/* ── Tilín, la mascota (con gorro) ── */
+.mascota {
+  position: fixed;
+  left: 10px;
+  bottom: 10px;
+  z-index: 32;
+  width: 74px;
+  padding: 0;
+  border: 0;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+  transform: translateY(130%);
+  transition: transform 600ms var(--resorte);
+}
+.mascota.entra {
+  transform: none;
+}
+.mascota.escondida {
+  transform: translateY(130%);
+  transition-timing-function: var(--salida);
+  transition-duration: 300ms;
+}
+body.con-pedido .mascota.entra:not(.escondida) {
+  transform: translateY(-84px);
+}
+.mascota-cuerpo {
+  position: relative;
+  display: block;
+  transform-origin: 50% 100%;
+  animation: respira 3.2s ease-in-out infinite;
+}
+.mascota-cuerpo img {
+  width: 100%;
+  filter: drop-shadow(0 8px 8px rgba(15, 44, 33, 0.25));
+}
+.mascota-cuerpo .gorro {
+  top: -15%;
+}
+@keyframes respira {
+  50% {
+    transform: scaleY(1.03) scaleX(0.985);
+  }
+}
+.mascota.salta .mascota-cuerpo {
+  animation: brinco 640ms var(--salida);
+}
+@keyframes brinco {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: scaleY(0.86) scaleX(1.08);
+  }
+  55% {
+    transform: translateY(-26px) scaleY(1.06) scaleX(0.96) rotate(-4deg);
+  }
+  80% {
+    transform: translateY(0) scaleY(0.94) scaleX(1.04);
+  }
+  100% {
+    transform: none;
+  }
+}
+.mascota.mira .mascota-cuerpo {
+  animation: ladea 700ms var(--salida);
+}
+@keyframes ladea {
+  35% {
+    transform: rotate(-9deg);
+  }
+  70% {
+    transform: rotate(5deg);
+  }
+}
+.mascota-globo {
+  position: absolute;
+  left: 62px;
+  bottom: 64px;
+  width: max-content;
+  max-width: min(calc(100vw - 160px), 250px);
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 4px;
+  background: #fff;
+  color: var(--tinta);
+  font: 600 0.88rem/1.35 var(--texto);
+  text-align: left;
+  box-shadow:
+    0 12px 26px -12px rgba(15, 44, 33, 0.45),
+    0 0 0 1.5px var(--tinta);
+  opacity: 0;
+  transform: translateY(8px) scale(0.92);
+  transform-origin: 0 100%;
+  pointer-events: none;
+  transition:
+    opacity 220ms var(--salida),
+    transform 320ms var(--resorte);
+}
+.mascota.habla .mascota-globo {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .mascota:hover .mascota-cuerpo {
+    transform: rotate(-6deg);
+    transition: transform 300ms var(--salida);
+  }
+}
+
+@media (min-width: 980px) {
+  .mascota {
+    width: 92px;
+    left: auto;
+    right: 26px;
+    bottom: 92px;
+  }
+  .mascota-globo {
+    left: auto;
+    right: 78px;
+    bottom: 80px;
+    border-radius: 18px 18px 4px 18px;
+    transform-origin: 100% 100%;
+  }
+  body.con-pedido .mascota.entra:not(.escondida) {
+    transform: none;
+  }
+}

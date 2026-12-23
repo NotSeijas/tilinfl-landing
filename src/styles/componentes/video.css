@@ -1,0 +1,48 @@
+/* ── Videos ── */
+.video-deco {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 9 / 16;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--tinta);
+  border: var(--trazo) solid var(--tinta);
+}
+.video-deco video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.video-sonido {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 44, 33, 0.6);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: transform 160ms var(--salida);
+}
+.video-sonido:active {
+  transform: scale(0.92);
+}
+.video-sonido svg {
+  width: 20px;
+  height: 20px;
+}
+.video-sonido .ondas {
+  display: none;
+}
+.video-sonido[aria-pressed="true"] .ondas {
+  display: inline;
+}
+.video-sonido[aria-pressed="true"] .mudo {
+  display: none;
+}

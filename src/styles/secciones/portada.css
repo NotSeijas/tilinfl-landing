@@ -1,0 +1,411 @@
+/* ── Portada ─────────────────────────────────────────────── */
+.portada {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: 128px 16px 40px;
+}
+.cuenta-navidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: #fff;
+  font: 700 0.92rem/1 var(--texto);
+  box-shadow: 0 4px 0 var(--tinta);
+  border: var(--trazo) solid var(--tinta);
+}
+.cuenta-navidad svg {
+  width: 18px;
+  height: 18px;
+  color: var(--sol);
+  animation: gira 8s linear infinite;
+}
+@keyframes gira {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.titulo {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.88;
+}
+.titulo .linea {
+  display: block;
+  overflow: hidden;
+  padding: 0.05em 0.14em 0.18em;
+  margin: 0 -0.14em -0.14em;
+}
+.titulo .linea > span {
+  display: inline-block;
+}
+.titulo .pegatina {
+  font-size: clamp(3.3rem, 16.5vw, 6.4rem);
+}
+.titulo .pegatina > span {
+  color: #fff;
+  -webkit-text-stroke: 0.15em var(--rojo);
+  paint-order: stroke fill;
+  text-shadow: 0 0.075em 0 var(--rojo);
+}
+.titulo .pegatina:nth-child(1) > span {
+  rotate: -3deg;
+}
+.titulo .pegatina:nth-child(2) > span {
+  -webkit-text-stroke-color: var(--pino);
+  text-shadow: 0 0.075em 0 var(--pino);
+  rotate: 1.5deg;
+}
+.titulo .bajo {
+  margin-top: 0.3em;
+  font: italic 800 clamp(1.8rem, 8vw, 3rem)/1 var(--fiesta);
+  letter-spacing: -0.02em;
+  color: var(--rojo);
+}
+
+.portada-texto {
+  max-width: 40ch;
+  margin-top: 18px;
+}
+.portada-bajada {
+  font-size: 1.06rem;
+  color: var(--tinta-suave);
+}
+.portada-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 22px;
+  margin-top: 22px;
+}
+.enlace-catalogo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--rojo);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.enlace-catalogo svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* El árbol con las cajas de regalo */
+.escenario {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 0.86;
+  margin-top: 30px;
+}
+.escenario::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -14%;
+  right: -14%;
+  bottom: -4%;
+  height: 18%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 70%, rgba(255, 255, 255, 0));
+}
+.arbol {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 0;
+  width: 82%;
+  height: auto;
+  translate: -50% 0;
+  overflow: visible;
+  filter: drop-shadow(0 7px 0 rgba(15, 44, 33, 0.25));
+}
+.arbol .adorno {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: mece 2.6s ease-in-out calc(var(--k) * -0.4s) infinite alternate;
+}
+.arbol .foco {
+  animation: titila 1.2s ease-in-out calc(var(--k) * -0.31s) infinite alternate;
+}
+.arbol .punta {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: brilla 2.4s ease-in-out infinite;
+}
+@keyframes mece {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
+@keyframes brilla {
+  50% {
+    scale: 1.12;
+    filter: drop-shadow(0 0 10px #ffe08a);
+  }
+}
+
+.abanico {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 3%;
+  height: 50%;
+}
+.caja {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 23%;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: translateX(var(--x)) rotate(var(--r)) translateY(var(--y, 0));
+  transform-origin: 50% 100%;
+  transition: transform 520ms var(--resorte);
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 7px 0 var(--tinta));
+  -webkit-tap-highlight-color: transparent;
+}
+.caja img {
+  width: 100%;
+  pointer-events: none;
+}
+.caja .lazo {
+  position: absolute;
+  z-index: 2;
+  right: -16%;
+  top: -6%;
+  width: 54%;
+  height: auto;
+  rotate: 22deg;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.25));
+}
+.caja-p {
+  --x: -150%;
+  --r: -10deg;
+}
+.caja-g {
+  --x: 50%;
+  --r: 9deg;
+}
+.caja-m {
+  --x: -50%;
+  --r: -2deg;
+  width: 26%;
+  z-index: 1;
+  bottom: 4%;
+}
+.abanico.abre .caja-p {
+  --x: -158%;
+  --r: -13deg;
+}
+.abanico.abre .caja-g {
+  --x: 58%;
+  --r: 12deg;
+}
+@media (hover: hover) {
+  .caja:hover {
+    --y: -14px;
+  }
+}
+.caja:active {
+  --y: -6px;
+}
+
+.sello {
+  position: absolute;
+  z-index: 3;
+  right: -2%;
+  top: 10%;
+  width: clamp(70px, 20vw, 96px);
+  border-radius: 50%;
+  filter: drop-shadow(0 5px 0 var(--tinta));
+  animation: gira 26s linear infinite;
+}
+
+.promesas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.promesas li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border-radius: 18px;
+  background: #fff;
+  border: var(--trazo) solid var(--tinta);
+  box-shadow: 0 4px 0 var(--tinta);
+  text-align: center;
+}
+.promesas li:nth-child(2) {
+  background: var(--menta);
+  rotate: -1.5deg;
+}
+.promesas b {
+  font: 900 1.9rem/1 var(--display);
+  color: var(--rojo);
+  letter-spacing: -0.03em;
+}
+.promesas span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--tinta-suave);
+}
+
+/* Entrada de la portada tras la carga */
+.js .titulo .linea > span {
+  transform: translateY(110%);
+}
+.js .aparece {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.js .caja {
+  opacity: 0;
+  translate: 0 60px;
+}
+.js .arbol {
+  opacity: 0;
+  scale: 0.9;
+}
+.js .sello {
+  opacity: 0;
+}
+body.listo .titulo .linea > span {
+  transform: none;
+  transition: transform 800ms var(--resorte);
+}
+body.listo .titulo .linea:nth-child(2) > span {
+  transition-delay: 80ms;
+}
+body.listo .titulo .linea:nth-child(3) > span {
+  transition-delay: 180ms;
+  transition-timing-function: var(--salida);
+}
+body.listo .aparece {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 700ms var(--salida) 300ms,
+    transform 700ms var(--salida) 300ms;
+}
+body.listo .promesas {
+  transition-delay: 600ms;
+}
+body.listo .arbol {
+  opacity: 1;
+  scale: 1;
+  transition:
+    opacity 500ms var(--salida) 150ms,
+    scale 800ms var(--resorte) 150ms;
+}
+body.listo .caja {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    transform 520ms var(--resorte),
+    translate 800ms var(--resorte),
+    opacity 300ms var(--salida);
+}
+body.listo .caja-m {
+  transition-delay: 0ms, 350ms, 350ms;
+}
+body.listo .caja-p {
+  transition-delay: 0ms, 450ms, 450ms;
+}
+body.listo .caja-g {
+  transition-delay: 0ms, 530ms, 530ms;
+}
+body.listo .sello {
+  opacity: 1;
+  transition: opacity 500ms var(--salida) 900ms;
+}
+
+@media (min-width: 980px) {
+  .portada {
+    grid-template-columns: 1fr 430px 1fr;
+    grid-template-areas: "cuenta cuenta cuenta" "titulo titulo titulo" "texto escena promesas";
+    column-gap: 40px;
+    align-items: center;
+    padding-top: 150px;
+    padding-inline: 32px;
+    padding-bottom: 56px;
+  }
+  .cuenta-navidad {
+    grid-area: cuenta;
+  }
+  .titulo {
+    grid-area: titulo;
+  }
+  .titulo .pegatina {
+    display: inline-block;
+    font-size: clamp(4rem, 6.4vw, 6.6rem);
+  }
+  .titulo .pegatina:nth-child(1) {
+    margin-right: 0.1em;
+  }
+  .portada-texto {
+    grid-area: texto;
+    justify-self: start;
+    margin: 0;
+    text-align: left;
+  }
+  .portada-botones {
+    justify-content: flex-start;
+  }
+  .escenario {
+    grid-area: escena;
+    width: 100%;
+    margin-top: 18px;
+  }
+  .promesas {
+    grid-area: promesas;
+    grid-template-columns: 1fr;
+    justify-self: end;
+    max-width: 250px;
+    margin: 0;
+    gap: 12px;
+  }
+  .promesas li {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    text-align: left;
+  }
+  .promesas li:nth-child(2) {
+    rotate: 1.5deg;
+  }
+  .promesas b {
+    font-size: 2.1rem;
+    min-width: 1.6ch;
+  }
+  .promesas span {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,32 @@
+:root {
+  --papel: #fbf6ee;
+  --hueso: #efe5d4;
+  --tinta: #0f2c21;
+  --tinta-suave: #4b5f55;
+  --rojo: #c8162f;
+  --rojo-osc: #8c0c20;
+  --pino: #145238;
+  --pino-claro: #2f7a55;
+  --menta: #e6efe4;
+  --menta-osc: #b9d2bf;
+  --sol: #f6c445;
+  --sol-osc: #d9a21b;
+  --verde: #127a36;
+
+  --talla-p: #1f56c8;
+  --talla-m: #dd1a62;
+  --talla-g: #127a36;
+
+  --display: "Rubik", system-ui, sans-serif;
+  --texto: "Onest", system-ui, sans-serif;
+  --fiesta: "Fraunces", Georgia, serif;
+
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --entrada-salida: cubic-bezier(0.77, 0, 0.175, 1);
+  --resorte: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --radio: 26px;
+  --trazo: 2.5px;
+  --sombra: 0 7px 0 var(--tinta);
+  --ancho: 1180px;
+}

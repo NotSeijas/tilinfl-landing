@@ -1,0 +1,217 @@
+/* ── Cabecera: menú a la izquierda, logo al centro, pedido a la derecha ── */
+.cabecera {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 10px clamp(14px, 4vw, 40px);
+  transition:
+    background-color 300ms var(--salida),
+    box-shadow 300ms var(--salida);
+}
+.cabecera.con-fondo {
+  background: rgba(251, 246, 238, 0.94);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  box-shadow: 0 2px 0 var(--tinta);
+}
+.cabecera-izq,
+.cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cabecera-acciones {
+  justify-self: end;
+}
+.logo {
+  display: block;
+  text-decoration: none;
+}
+.logo img {
+  width: auto;
+  height: 52px;
+}
+.logo span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.nav {
+  display: none;
+  gap: 2px;
+}
+.nav a {
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 180ms var(--salida);
+}
+@media (hover: hover) {
+  .nav a:hover {
+    background: var(--menta);
+  }
+}
+.btn-pedido {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 12px 0 14px;
+  border: var(--trazo) solid var(--tinta);
+  border-radius: 14px;
+  background: var(--rojo);
+  color: #fff;
+  font: 700 1rem/1 var(--display);
+  box-shadow: 0 3px 0 var(--tinta);
+  transition: transform 160ms var(--salida);
+}
+.btn-pedido:active {
+  transform: scale(0.96);
+}
+.btn-pedido svg {
+  width: 20px;
+  height: 20px;
+}
+.btn-pedido .txt {
+  display: none;
+}
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--sol);
+  color: var(--tinta);
+  font: 700 0.8rem/1 var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+.contador.salta {
+  animation: salta 420ms var(--resorte);
+}
+@keyframes salta {
+  40% {
+    transform: scale(1.35);
+  }
+}
+.btn-menu {
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  width: 46px;
+  height: 46px;
+  border: var(--trazo) solid var(--tinta);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--tinta);
+}
+.btn-menu i {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tinta);
+  transition: transform 300ms var(--salida);
+}
+.btn-menu[aria-expanded="true"] i:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+.btn-menu[aria-expanded="true"] i:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  padding: 90px 24px 40px;
+  background: var(--pino);
+  color: #fff;
+  clip-path: circle(0% at 36px 36px);
+  visibility: hidden;
+  transition:
+    clip-path 560ms var(--entrada-salida),
+    visibility 0s 560ms;
+}
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.25) 1.4px, transparent 2px) 0 0 / 30px 30px;
+}
+.menu.abierto {
+  clip-path: circle(150% at 36px 36px);
+  visibility: visible;
+  transition: clip-path 560ms var(--entrada-salida);
+}
+.menu a {
+  position: relative;
+  font: 800 clamp(2rem, 9vw, 3.2rem)/1.15 var(--display);
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 300ms var(--salida),
+    transform 400ms var(--salida);
+}
+.menu a:nth-child(odd) {
+  color: var(--sol);
+}
+.menu.abierto a {
+  opacity: 1;
+  transform: none;
+}
+.menu.abierto a:nth-child(2) {
+  transition-delay: 40ms;
+}
+.menu.abierto a:nth-child(3) {
+  transition-delay: 80ms;
+}
+.menu.abierto a:nth-child(4) {
+  transition-delay: 120ms;
+}
+.menu.abierto a:nth-child(5) {
+  transition-delay: 160ms;
+}
+.menu.abierto a:nth-child(6) {
+  transition-delay: 200ms;
+}
+.menu.abierto a:nth-child(7) {
+  transition-delay: 240ms;
+}
+
+@media (min-width: 720px) {
+  .btn-pedido .txt {
+    display: inline;
+  }
+}
+
+@media (min-width: 980px) {
+  .nav {
+    display: flex;
+  }
+  .btn-menu {
+    display: none;
+  }
+  .logo img {
+    height: 58px;
+  }
+}

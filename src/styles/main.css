@@ -1,0 +1,39 @@
+/* ==========================================================
+   TILIN FL — hoja principal. Solo importa; cada parte vive
+   en su archivo (base, componentes, secciones, navidad).
+   Paleta y medidas: base/tokens.css
+   ========================================================== */
+
+/* Fuentes alojadas en el propio sitio (sin Google Fonts) */
+@import "@fontsource/onest/latin-400.css";
+@import "@fontsource/onest/latin-500.css";
+@import "@fontsource/onest/latin-600.css";
+@import "@fontsource/onest/latin-700.css";
+@import "@fontsource/rubik/latin-600.css";
+@import "@fontsource/rubik/latin-700.css";
+@import "@fontsource/rubik/latin-800.css";
+@import "@fontsource/rubik/latin-900.css";
+@import "@fontsource/fraunces/latin-600-italic.css";
+@import "@fontsource/fraunces/latin-800-italic.css";
+
+@import "./base/tokens.css";
+@import "./base/base.css";
+
+@import "./componentes/botones.css";
+@import "./componentes/cabecera.css";
+@import "./componentes/flotantes.css";
+@import "./componentes/pedido.css";
+@import "./componentes/video.css";
+@import "./componentes/mascota.css";
+
+@import "./secciones/carga.css";
+@import "./secciones/portada.css";
+@import "./secciones/cinta.css";
+@import "./secciones/noventa.css";
+@import "./secciones/tienda.css";
+@import "./secciones/mas.css";
+@import "./secciones/opiniones.css";
+@import "./secciones/entrega.css";
+@import "./secciones/pie.css";
+
+@import "./navidad/decoracion.css";

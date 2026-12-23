@@ -1,0 +1,154 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--pino-claro) var(--hueso);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  color: var(--tinta);
+  font: 400 17px/1.55 var(--texto);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  background: var(--papel) radial-gradient(circle at 1px 1px, rgba(15, 44, 33, 0.07) 1.2px, transparent 1.6px) 0 0 / 26px 26px;
+}
+body.sin-scroll {
+  overflow: hidden;
+}
+main {
+  overflow-x: clip;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin: 0;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+::selection {
+  background: var(--sol);
+  color: var(--tinta);
+}
+:focus-visible {
+  outline: 3px solid var(--talla-p);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.seccion-cabeza {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 34px;
+}
+.sobretitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font: italic 800 1.25rem/1 var(--fiesta);
+  color: var(--rojo);
+}
+.sobretitulo::before,
+.sobretitulo::after {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+/* Revelado suave al desplazarse */
+.js [data-revela] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 800ms var(--salida),
+    transform 800ms var(--salida);
+}
+.js [data-revela].visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+  .sello,
+  .pie-corre,
+  .cinta-pista,
+  .luz,
+  .arbol *,
+  .nieve-carga,
+  .nieve-carga::after,
+  .pie::before,
+  .tile-pack::before,
+  .entrega::before,
+  .cuenta-navidad svg {
+    animation: none !important;
+  }
+  #nieve {
+    display: none;
+  }
+}
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.ico-marca {
+  width: 1.2em;
+  height: 1.2em;
+}

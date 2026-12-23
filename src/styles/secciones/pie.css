@@ -1,0 +1,49 @@
+/* ── Pie nevado ── */
+.pie {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 16px 120px;
+  background: linear-gradient(180deg, var(--pino), var(--tinta));
+  color: #b9d2bf;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.pie > * {
+  position: relative;
+}
+.pie::before {
+  opacity: 0.7;
+}
+.pie-deseo {
+  font: italic 800 clamp(2.2rem, 9vw, 4.2rem)/1.02 var(--fiesta);
+  color: var(--sol);
+  letter-spacing: -0.02em;
+}
+.pie-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin: 28px 0 18px;
+}
+.pie-nav a {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.pie-corre {
+  position: absolute !important;
+  bottom: 18px;
+  left: 0;
+  width: 64px;
+  animation: corre 14s linear infinite;
+}
+@keyframes corre {
+  from {
+    transform: translateX(-80px);
+  }
+  to {
+    transform: translateX(calc(100vw + 20px));
+  }
+}

@@ -1,0 +1,123 @@
+/* ── Opiniones: video al costado y muro ── */
+.opiniones {
+  display: grid;
+  gap: 28px;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: 40px 16px 90px;
+  scroll-margin-top: 60px;
+}
+.opiniones-lado {
+  text-align: center;
+}
+.opiniones-lado .sobretitulo {
+  justify-content: center;
+}
+.opiniones-video {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.opiniones-video .video-deco {
+  width: min(72%, 250px);
+  box-shadow: var(--sombra);
+  rotate: -2deg;
+}
+.opiniones-video p {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+.muro {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 1;
+  column-gap: 14px;
+}
+.muro li {
+  position: relative;
+  break-inside: avoid;
+  display: grid;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 22px 46px 18px 20px;
+  border-radius: 22px;
+  background: #fff;
+  border: var(--trazo) solid var(--tinta);
+  box-shadow: 0 5px 0 var(--tinta);
+}
+.muro li::before {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  width: 26px;
+  height: 26px;
+  background: var(--sol);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.muro li:nth-child(3n + 2) {
+  background: var(--menta);
+}
+.muro li:nth-child(3n + 3) {
+  background: #fff1cc;
+}
+.muro blockquote {
+  margin: 0;
+  font: 600 1.06rem/1.42 var(--display);
+  letter-spacing: -0.01em;
+}
+.muro p {
+  font-size: 0.86rem;
+  color: var(--tinta-suave);
+}
+.muro p b {
+  display: block;
+  color: var(--tinta);
+}
+.muro:not(.abierto) li:nth-child(n + 5) {
+  display: none;
+}
+.ver-mas {
+  display: flex;
+  margin: 8px auto 0;
+}
+
+@media (min-width: 720px) {
+  .opiniones {
+    padding-inline: 32px;
+  }
+  .muro {
+    columns: 2;
+  }
+  .muro:not(.abierto) li:nth-child(n + 5) {
+    display: grid;
+  }
+  .muro:not(.abierto) li:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (min-width: 980px) {
+  .opiniones {
+    grid-template-columns: 340px 1fr;
+    gap: 56px;
+    align-items: start;
+    padding-top: 70px;
+  }
+  .opiniones-lado {
+    position: sticky;
+    top: 110px;
+    text-align: left;
+  }
+  .opiniones-lado .sobretitulo {
+    justify-content: flex-start;
+  }
+  .opiniones-video {
+    justify-items: start;
+  }
+  .opiniones-video .video-deco {
+    width: 230px;
+  }
+}

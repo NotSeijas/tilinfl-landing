@@ -1,0 +1,121 @@
+/* ── 90 días ── */
+.noventa {
+  padding: 64px 16px 40px;
+}
+.calendario {
+  position: relative;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: 26px 20px 22px;
+  border-radius: var(--radio);
+  background: linear-gradient(160deg, var(--pino) 0%, var(--tinta) 75%);
+  color: var(--papel);
+  border: var(--trazo) solid var(--tinta);
+  box-shadow: var(--sombra);
+}
+.calendario::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: calc(var(--radio) - 8px);
+  border: 2px dashed rgba(246, 196, 69, 0.4);
+  pointer-events: none;
+}
+.cal-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cal-titulo b {
+  min-width: 2ch;
+  font: 900 3.6rem/0.9 var(--display);
+  letter-spacing: -0.04em;
+  color: var(--sol);
+  font-variant-numeric: tabular-nums;
+}
+.cal-titulo span {
+  font: 700 1.05rem/1.25 var(--display);
+}
+.cal-meses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+.mes > span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--menta-osc);
+}
+.dias {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+}
+.dias i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--sol);
+}
+.mes:first-child .dias i:first-child {
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--tinta),
+    0 0 0 4px var(--sol);
+}
+.js .dias i {
+  background: rgba(255, 255, 255, 0.12);
+}
+.calendario.llena .dias i {
+  background: var(--sol);
+  transition: background-color 120ms linear calc(200ms + var(--i) * 13ms);
+}
+.calendario.llena .dias i:nth-child(7n + 4) {
+  background: #ff5a6c;
+}
+.cal-pie {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #d4e5d8;
+}
+
+@media (min-width: 720px) {
+  .noventa {
+    padding-inline: 32px;
+  }
+  .calendario {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-areas: "titulo meses" "pie meses";
+    column-gap: 36px;
+    align-items: center;
+    padding: 34px 36px;
+  }
+  .cal-titulo {
+    grid-area: titulo;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .cal-titulo b {
+    font-size: 5.4rem;
+  }
+  .cal-titulo span {
+    font-size: 1.2rem;
+  }
+  .cal-meses {
+    grid-area: meses;
+    margin: 0;
+    gap: 18px;
+  }
+  .cal-pie {
+    grid-area: pie;
+    align-self: start;
+  }
+  .dias {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+  }
+}

@@ -1,0 +1,144 @@
+/* ── Envíos: franja de noche ── */
+.entrega {
+  position: relative;
+  overflow: hidden;
+  padding: 70px 16px 170px;
+  background: linear-gradient(180deg, var(--pino) 0%, var(--tinta) 100%);
+  color: #fff;
+  text-align: center;
+  scroll-margin-top: 40px;
+}
+.entrega > * {
+  position: relative;
+  z-index: 1;
+}
+.entrega::before {
+  opacity: 0.6;
+}
+.entrega h2 {
+  color: #fff;
+}
+.envios-lista {
+  display: grid;
+  gap: 14px;
+  max-width: var(--ancho);
+  margin: 34px auto 0;
+  padding: 0;
+  list-style: none;
+}
+.envios-lista li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 22px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2);
+}
+.envios-lista svg {
+  width: 54px;
+  height: 54px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--rojo);
+  color: #fff;
+  border: var(--trazo) solid #0a2219;
+  box-shadow: 0 4px 0 #0a2219;
+  margin-bottom: 6px;
+}
+.envios-lista b {
+  font: 700 1.1rem/1.25 var(--display);
+}
+.envios-lista span {
+  color: #c9dccf;
+  font-size: 0.95rem;
+}
+
+.contacto {
+  position: relative;
+  z-index: 2;
+  max-width: var(--ancho);
+  margin: -120px auto 0;
+  padding: 0 16px 80px;
+}
+.contacto-tarjeta {
+  display: grid;
+  gap: 22px;
+  padding: 26px 20px;
+  border-radius: var(--radio);
+  background: #fff;
+  border: var(--trazo) solid var(--tinta);
+  box-shadow: var(--sombra);
+}
+.contacto h2 {
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+}
+.contacto-botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.contacto-botones .fab {
+  font-size: 1.2em;
+}
+.redes {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: #fff;
+  border: var(--trazo) solid var(--tinta);
+  box-shadow: 0 5px 0 var(--tinta);
+  text-decoration: none;
+  font-size: 1.15rem;
+  transition:
+    background-color 200ms var(--salida),
+    transform 160ms var(--salida);
+}
+.redes:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--tinta);
+}
+@media (hover: hover) {
+  .redes:hover {
+    background: var(--sol);
+  }
+}
+.contacto-datos {
+  margin-top: 18px;
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.contacto iframe {
+  width: 100%;
+  height: 280px;
+  border: var(--trazo) solid var(--tinta);
+  border-radius: 18px;
+}
+
+@media (min-width: 720px) {
+  .envios-lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .contacto {
+    padding-inline: 32px;
+  }
+  .contacto-tarjeta {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 36px;
+  }
+  .contacto iframe {
+    height: 340px;
+  }
+}
+
+@media (min-width: 980px) {
+  .entrega {
+    padding-top: 90px;
+  }
+}

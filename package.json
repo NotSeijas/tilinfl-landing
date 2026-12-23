@@ -1,0 +1,33 @@
+{
+  "name": "tilinfl-web",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Sitio de Tilin FL (Dr. Augusto Durand): catálogo, armado de pedido y envío por WhatsApp.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "check": "npm run lint && npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/onest": "^5.3.2",
+    "@fontsource/rubik": "^5.3.1"
+  }
+}

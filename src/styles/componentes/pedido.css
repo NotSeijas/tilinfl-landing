@@ -1,0 +1,244 @@
+/* ── Pedido ── */
+.velo {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(15, 44, 33, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 300ms var(--salida),
+    visibility 0s 300ms;
+}
+.velo.abierto {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms var(--salida);
+}
+.pedido {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 71;
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  border-radius: 26px 26px 0 0;
+  background: var(--papel);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition:
+    transform 480ms var(--salida),
+    visibility 0s 480ms;
+}
+.pedido.abierto {
+  transform: none;
+  visibility: visible;
+  transition: transform 480ms var(--salida);
+}
+.pedido-asa {
+  width: 44px;
+  height: 5px;
+  margin: 10px auto 0;
+  border-radius: 9px;
+  background: rgba(15, 44, 33, 0.2);
+}
+.pedido-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px 6px;
+}
+.pedido-cabeza h2 {
+  font-size: 1.7rem;
+}
+.btn-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: var(--trazo) solid var(--tinta);
+  border-radius: 14px;
+  background: #fff;
+}
+.btn-icono svg {
+  width: 20px;
+  height: 20px;
+}
+.pedido-lista {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px 20px;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+.pedido-lista li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(15, 44, 33, 0.1);
+}
+.item-nombre {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.item-promo {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--verde);
+}
+.item-precio {
+  font: 700 1.05rem/1.2 var(--display);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--hueso);
+  justify-self: start;
+}
+.cantidad button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.cantidad button svg {
+  width: 16px;
+  height: 16px;
+}
+.cantidad span {
+  min-width: 28px;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.vacio {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 36px 0;
+  text-align: center;
+  color: var(--tinta-suave);
+  border: 0 !important;
+}
+.vacio svg {
+  width: 44px;
+  height: 44px;
+  color: var(--pino-claro);
+}
+.vacio a {
+  color: var(--rojo);
+  font-weight: 700;
+}
+.pedido-pie {
+  padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -1px 0 rgba(15, 44, 33, 0.08);
+}
+.fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  color: var(--tinta-suave);
+}
+.fila.total {
+  margin-top: 6px;
+  color: var(--tinta);
+  font-size: 1.15rem;
+}
+.fila.total strong:last-child {
+  font-family: var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.numeros {
+  margin: 12px 0;
+  padding: 0;
+  border: 0;
+}
+.numeros legend {
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.numeros-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.numeros-lista label {
+  position: relative;
+}
+.numeros-lista input {
+  position: absolute;
+  opacity: 0;
+}
+.numeros-lista span {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: var(--hueso);
+  font-weight: 600;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 200ms var(--salida);
+}
+.numeros-lista input:checked + span {
+  background: var(--sol);
+  color: var(--tinta);
+  box-shadow: inset 0 0 0 2px var(--tinta);
+}
+.numeros-lista input:focus-visible + span {
+  outline: 3px solid var(--rojo);
+  outline-offset: 2px;
+}
+.numeros.tiembla {
+  animation: tiembla 420ms var(--salida);
+}
+@keyframes tiembla {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+#btn-whatsapp[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+#btn-whatsapp .fab {
+  font-size: 1.25em;
+}
+
+@media (min-width: 980px) {
+  .pedido {
+    left: auto;
+    top: 0;
+    width: 440px;
+    max-height: none;
+    border-radius: 0;
+    transform: translateX(105%);
+  }
+  .pedido-asa {
+    display: none;
+  }
+  .pedido-cabeza {
+    padding-top: 24px;
+  }
+}
