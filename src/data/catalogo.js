@@ -37,15 +37,25 @@ export const TILIN = Object.freeze({
   },
 });
 
-/** Presentaciones del catálogo. Todas cobran el precio promo por pastilla. */
+/**
+ * Presentaciones del catálogo. Todas cobran el precio promo por pastilla.
+ * `regalo` = pastillas de regalo al llegar a esa cantidad (del mismo tamaño).
+ */
 export const PRESENTACIONES = Object.freeze([
   { n: 6, nombre: "Pack de 6", base: true },
   { n: 12, nombre: "Docena", base: true },
   { n: 72, nombre: "6 docenas" },
-  { n: 144, nombre: "12 docenas", regalo: "+1 docena de regalo" },
-  { n: 288, nombre: "24 docenas", regalo: "+4 docenas de regalo" },
-  { n: 600, nombre: "50 docenas", regalo: "+10 docenas de regalo" },
+  { n: 144, nombre: "12 docenas", regalo: 12 },
+  { n: 288, nombre: "24 docenas", regalo: 48 },
+  { n: 600, nombre: "50 docenas", regalo: 120 },
 ]);
+
+/** "+1 docena de regalo", "+4 docenas de regalo"… (o pastillas si no es docena exacta). */
+export function textoRegalo(pastillas) {
+  if (pastillas % 12) return `+${pastillas} pastillas de regalo`;
+  const docenas = pastillas / 12;
+  return `+${docenas} ${docenas === 1 ? "docena" : "docenas"} de regalo`;
+}
 
 export const PACK360 = Object.freeze([
   { peso: "4.5 a 10 kg", incluye: "1 tableta interna + 1 antipulgas", precio: 45 },

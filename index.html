@@ -589,13 +589,14 @@
           </div>
 
           <div class="paso paso-cantidad">
-            <p class="paso-n"><span>3</span> ¿Cuántas?</p>
+            <p class="paso-n"><span>3</span> ¿Cuántas? <small>puedes combinar</small></p>
             <fieldset class="opciones" id="opciones">
               <legend class="oculto">Cantidad</legend>
               <div class="opciones-base" id="opciones-base"></div>
-              <p class="opciones-mayor">Por mayor <span>mismo precio por pastilla, con docenas de regalo</span></p>
+              <p class="opciones-mayor">Por mayor <span>mismo precio por pastilla; desde 144 pastillas del mismo tamaño, docenas de regalo</span></p>
               <div class="opciones-mayor-lista" id="opciones-mayor"></div>
             </fieldset>
+            <p class="opciones-resumen" id="opciones-resumen" aria-live="polite"></p>
             <button type="button" class="btn btn-principal btn-ancho" id="res-agregar">
               <svg><use href="#i-bolsa" /></svg> Agregar al pedido
             </button>
@@ -853,6 +854,7 @@
       </div>
       <ul class="pedido-lista" id="pedido-lista"></ul>
       <div class="pedido-pie">
+        <div id="pedido-bonos"></div>
         <div class="fila"><span>Envío</span><span>Se coordina por WhatsApp</span></div>
         <div class="fila total"><strong>Total</strong><strong id="pedido-total">S/ 0.00</strong></div>
         <fieldset class="numeros" id="numeros">

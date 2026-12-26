@@ -20,14 +20,15 @@ export const nombrePresentacion = (p) => (p.base ? p.nombre : `${p.n} pastillas`
 function tilin(talla, n) {
   const d = TILIN[talla];
   if (!d) return null;
-  if (n === 1) return { nombre: `${d.titulo} · Unidad`, precio: d.unidad, producto: d.nombre, unidades: 1 };
+  if (n === 1) return { nombre: `${d.titulo} · Unidad`, precio: d.unidad, producto: d.nombre, talla, unidades: 1 };
   const p = PRESENTACIONES.find((x) => x.n === n);
   if (!p) return null;
-  const regalo = p.regalo ? `, ${p.regalo}` : "";
+  // La bonificación no va en el nombre: se calcula sobre el total del tamaño (ver carrito.bonificaciones)
   return {
-    nombre: `${d.titulo} · ${nombrePresentacion(p)} (${soles(d.promo)} c/u${regalo})`,
+    nombre: `${d.titulo} · ${nombrePresentacion(p)} (${soles(d.promo)} c/u)`,
     precio: d.promo * n,
     producto: d.nombre,
+    talla,
     unidades: n,
   };
 }

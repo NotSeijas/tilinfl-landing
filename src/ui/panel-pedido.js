@@ -4,7 +4,7 @@
  */
 import { NUMEROS_VENTAS } from "../config.js";
 import { $, $$, el, icono, reanimar } from "../lib/dom.js";
-import { soles, solesMiles, telefono } from "../lib/formato.js";
+import { solesMiles, telefono } from "../lib/formato.js";
 import { pedido } from "../pedido/estado.js";
 import { mensajePedido, enlaceWhatsApp } from "../pedido/whatsapp.js";
 import { registrarConversion } from "../analitica.js";
@@ -44,21 +44,26 @@ function vacio() {
 
 function pintar(datos) {
   actual = datos;
-  const { lineas, total, cuenta, numero, motivo } = datos;
+  const { lineas, total, cuenta, bonos, numero, motivo } = datos;
 
   $$(".contador").forEach((c) => {
     c.textContent = cuenta;
     if (motivo === "agregado") reanimar(c, "salta");
   });
-  $("barra-total").textContent = soles(total);
-  $("pedido-total").textContent = soles(total);
+  $("barra-total").textContent = solesMiles(total);
+  $("pedido-total").textContent = solesMiles(total);
   document.body.classList.toggle("con-pedido", cuenta > 0);
 
   $("pedido-lista").replaceChildren(...(cuenta ? lineas.map(filaLinea) : [vacio()]));
+  $("pedido-bonos").replaceChildren(
+    ...bonos.map((b) =>
+      el("div", { className: "fila bono" }, [el("span", { text: `Regalo ${b.titulo}` }), el("strong", { text: b.texto.replace(" de regalo", "") })]),
+    ),
+  );
 
   const btn = $("btn-whatsapp");
   btn.toggleAttribute("aria-disabled", !cuenta);
-  btn.href = cuenta && numero ? enlaceWhatsApp(numero, mensajePedido(lineas, total)) : "#";
+  btn.href = cuenta && numero ? enlaceWhatsApp(numero, mensajePedido(lineas, total, bonos)) : "#";
 
   $$("#numeros-lista input").forEach((i) => (i.checked = i.value === numero));
 

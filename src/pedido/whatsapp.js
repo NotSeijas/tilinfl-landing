@@ -6,9 +6,10 @@ const PERMITIDOS = new Set([...NUMEROS_VENTAS, NUMERO_CONTACTO]);
 
 export const numeroValido = (n) => PERMITIDOS.has(n);
 
-export function mensajePedido(lineas, total) {
+export function mensajePedido(lineas, total, bonos = []) {
   const filas = lineas.map((l) => `- ${l.cant} x ${l.nombre} (${soles(l.precio)} c/u${l.promo ? ", promo desde 6 unid." : ""})`);
-  return `Hola, quiero hacer este pedido:\n${filas.join("\n")}\nTotal: ${soles(total)}`;
+  const regalos = bonos.map((b) => `- Bonificación ${b.titulo}: ${b.texto} (por ${b.pastillas} pastillas)`);
+  return `Hola, quiero hacer este pedido:\n${[...filas, ...regalos].join("\n")}\nTotal: ${soles(total)}`;
 }
 
 /** Enlace wa.me. Lanza error si el número no es de la empresa. */
