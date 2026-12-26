@@ -42,15 +42,15 @@
   border-radius: 16px;
   background: var(--rojo);
   color: #fff;
-  border: var(--trazo) solid #0a2219;
-  box-shadow: 0 4px 0 #0a2219;
+  border: var(--trazo) solid #120f30;
+  box-shadow: 0 4px 0 #120f30;
   margin-bottom: 6px;
 }
 .envios-lista b {
   font: 700 1.1rem/1.25 var(--display);
 }
 .envios-lista span {
-  color: #c9dccf;
+  color: #d6d3ee;
   font-size: 0.95rem;
 }
 

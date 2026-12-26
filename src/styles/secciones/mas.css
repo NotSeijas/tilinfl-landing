@@ -1,4 +1,4 @@
-/* ── Más regalos: mosaico ── */
+/* ── Más productos: mosaico ── */
 .mas {
   max-width: var(--ancho);
   margin-inline: auto;
@@ -36,7 +36,7 @@
   opacity: 0.5;
 }
 .tile-pack > p {
-  color: #d4e5d8;
+  color: #dcd9f2;
 }
 .pack-foto {
   max-width: 420px;
@@ -59,7 +59,7 @@
   grid-template-columns: 32px 1fr;
   align-items: center;
   gap: 12px;
-  color: #e3eee6;
+  color: #e8e6f7;
   font-size: 0.95rem;
 }
 .pasos li::before {
@@ -99,7 +99,7 @@
 }
 .pack-lista small {
   display: block;
-  color: #c9dccf;
+  color: #d6d3ee;
   font-size: 0.82rem;
 }
 .pack-lista .precio {
@@ -129,7 +129,7 @@
   padding: 10px;
   border-radius: 18px;
   background: var(--papel);
-  box-shadow: inset 0 0 0 1.5px rgba(15, 44, 33, 0.14);
+  box-shadow: inset 0 0 0 1.5px rgba(22, 19, 58, 0.14);
 }
 .producto img {
   width: 100%;

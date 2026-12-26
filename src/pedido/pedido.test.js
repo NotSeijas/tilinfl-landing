@@ -3,7 +3,7 @@ import { resolver, claveTilin, clavePack, claveMatax } from "./lineas.js";
 import { normalizar, agregar, cambiar, conPrecios, resumen } from "./carrito.js";
 import { mensajePedido, enlaceWhatsApp, numeroValido } from "./whatsapp.js";
 import { NUMEROS_VENTAS } from "../config.js";
-import { textoTemporada } from "../navidad/cuenta.js";
+import { textoTemporada } from "../temporada/cuenta.js";
 
 describe("claves de producto", () => {
   it("resuelve Tilin, Pack 360 y Matax desde el catálogo", () => {
@@ -88,10 +88,11 @@ describe("WhatsApp", () => {
 
 describe("temporada", () => {
   it("cambia el aviso según la fecha", () => {
-    expect(textoTemporada(new Date(2026, 11, 22))).toBe("Faltan 3 días para Navidad");
-    expect(textoTemporada(new Date(2026, 11, 24))).toBe("¡Hoy es Nochebuena!");
-    expect(textoTemporada(new Date(2026, 11, 25))).toBe("¡Feliz Navidad!");
-    expect(textoTemporada(new Date(2027, 0, 3))).toBe("¡Feliz 2027!");
-    expect(textoTemporada(new Date(2027, 1, 1))).toBe("Edición navideña");
+    expect(textoTemporada(new Date(2026, 11, 26))).toBe("Faltan 6 días para el 2027");
+    expect(textoTemporada(new Date(2026, 11, 30))).toBe("Faltan 2 días para el 2027");
+    expect(textoTemporada(new Date(2026, 11, 31))).toBe("¡Hoy es 31! Recibe el 2027 sin pulgas");
+    expect(textoTemporada(new Date(2027, 0, 1))).toBe("¡Feliz 2027!");
+    expect(textoTemporada(new Date(2027, 0, 15))).toBe("¡Feliz 2027!");
+    expect(textoTemporada(new Date(2027, 1, 1))).toBe("Edición Año Nuevo");
   });
 });

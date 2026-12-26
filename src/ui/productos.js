@@ -1,4 +1,4 @@
-/** Pack 360° y Matax en el mosaico "Más regalos". */
+/** Pack 360° y Matax en el mosaico "Más productos". */
 import { PACK360, MATAX, MATAX_OPCIONES } from "../data/catalogo.js";
 import { $, el, icono } from "../lib/dom.js";
 import { soles } from "../lib/formato.js";

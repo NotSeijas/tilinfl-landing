@@ -1,6 +1,6 @@
 /* ==========================================================
    TILIN FL — hoja principal. Solo importa; cada parte vive
-   en su archivo (base, componentes, secciones, navidad).
+   en su archivo (base, componentes, secciones, temporada).
    Paleta y medidas: base/tokens.css
    ========================================================== */
 
@@ -36,4 +36,4 @@
 @import "./secciones/entrega.css";
 @import "./secciones/pie.css";
 
-@import "./navidad/decoracion.css";
+@import "./temporada/decoracion.css";

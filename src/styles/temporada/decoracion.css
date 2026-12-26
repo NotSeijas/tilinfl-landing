@@ -1,4 +1,4 @@
-/* Gorro de Papá Noel sobre la cabeza de Tilín (sirve en la carga y en la mascota) */
+/* Gorro de fiesta sobre la cabeza de Tilín (carga, mascota y doctor) */
 .gorro {
   position: absolute;
   z-index: 2;
@@ -10,12 +10,12 @@
   pointer-events: none;
   filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.18));
 }
-/* Gorro y lazo, piezas reutilizadas */
+/* Lazo de las cajas */
 .lazo {
   pointer-events: none;
 }
 
-#nieve {
+#confeti {
   position: fixed;
   inset: 0;
   z-index: 34;
@@ -24,7 +24,7 @@
   pointer-events: none;
 }
 
-/* Guirnalda de luces bajo la cabecera */
+/* Banderines bajo la cabecera */
 .guirnalda-wrap {
   position: absolute;
   z-index: 3;
@@ -42,8 +42,17 @@
   translate: -50% 0;
   overflow: visible;
 }
-.luz {
-  animation: titila 1.6s ease-in-out calc(var(--k) * -0.27s) infinite alternate;
+.banderin {
+  transform-origin: 0 0;
+  animation: ondea 2.2s ease-in-out calc(var(--k) * -0.23s) infinite alternate;
+}
+@keyframes ondea {
+  from {
+    rotate: -7deg;
+  }
+  to {
+    rotate: 7deg;
+  }
 }
 @keyframes titila {
   0%,

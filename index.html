@@ -250,7 +250,7 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/images/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0f3a2a" />
+    <meta name="theme-color" content="#1b1850" />
     <link rel="preload" as="image" href="/images/tilin-mediano.webp" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -317,19 +317,14 @@
       <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
       <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
       <symbol id="i-gorro" viewBox="0 0 120 92">
-        <path
-          d="M16 70C20 38 46 8 82 10c14 1 24 10 22 26-6-5-14-5-18 2 2 13 8 23 16 32z"
-          fill="#c8162f"
-          stroke="#0a2219"
-          stroke-width="4"
-          stroke-linejoin="round"
-        />
-        <path d="M40 30c8-10 22-15 34-14" fill="none" stroke="#ff5a6c" stroke-width="5" stroke-linecap="round" opacity=".7" />
-        <rect x="6" y="62" width="104" height="24" rx="12" fill="#fff" stroke="#0a2219" stroke-width="4" />
-        <circle cx="104" cy="38" r="12" fill="#fff" stroke="#0a2219" stroke-width="4" />
+        <path d="M30 80 64 10l30 68c-20 8-44 9-64 2z" fill="#d81b55" stroke="#120f30" stroke-width="4" stroke-linejoin="round" />
+        <path d="M53.2 32.2 73 31.6l3.6 8.6-27.7.9zM42.4 54.4 82 53.2l3.6 8.6-47.5 1.5z" fill="#f6c445" />
+        <path d="M30 80 64 10l30 68" fill="none" stroke="#120f30" stroke-width="4" stroke-linejoin="round" />
+        <path d="M24 80q6 8 12 2q6 8 12 2q6 8 12 2q6 8 12 2q6 8 12 2q6 7 14-4" fill="#fff3c4" stroke="#120f30" stroke-width="3.5" stroke-linejoin="round" />
+        <circle cx="64" cy="10" r="9" fill="#f6c445" stroke="#120f30" stroke-width="3.5" />
       </symbol>
       <symbol id="i-lazo" viewBox="0 0 64 40">
-        <g stroke="#0a2219" stroke-width="3" stroke-linejoin="round">
+        <g stroke="#120f30" stroke-width="3" stroke-linejoin="round">
           <path d="M32 20C22 2 4 2 6 14c2 10 16 10 26 6z" fill="#f6c445" />
           <path d="M32 20C42 2 60 2 58 14c-2 10-16 10-26 6z" fill="#f6c445" />
           <path d="M30 22l-10 16 8-2 4 4 2-18zM34 22l10 16-8-2-4 4-2-18z" fill="#e0a51f" />
@@ -378,14 +373,14 @@
 
     <!-- ══ Pantalla de carga ══════════════════════════════════════ -->
     <div id="carga" aria-hidden="true">
-      <div class="nieve-carga"></div>
+      <div class="chispas-carga"></div>
       <div class="escena-carga">
         <div class="onda"></div>
         <div class="bola">
           <svg viewBox="0 0 100 140">
             <path d="M50 -60V20" stroke="#f6c445" stroke-width="2" />
-            <rect x="37" y="16" width="26" height="16" rx="3" fill="#f6c445" stroke="#0a2219" stroke-width="3" />
-            <circle cx="50" cy="84" r="46" fill="#c8162f" stroke="#0a2219" stroke-width="3" />
+            <rect x="37" y="16" width="26" height="16" rx="3" fill="#f6c445" stroke="#120f30" stroke-width="3" />
+            <circle cx="50" cy="84" r="46" fill="#d81b55" stroke="#120f30" stroke-width="3" />
             <path d="M14 74c22 10 50 10 72 0" fill="none" stroke="#f6c445" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round" />
             <ellipse cx="34" cy="62" rx="9" ry="13" fill="#fff" opacity=".35" transform="rotate(30 34 62)" />
           </svg>
@@ -415,19 +410,19 @@
       </div>
       <div class="carga-marca">
         <p class="carga-logo">TILÍN <span>FL</span></p>
-        <p class="carga-lema">Feliz Navidad, sin pulgas.</p>
+        <p class="carga-lema">Feliz 2027, sin pulgas.</p>
       </div>
     </div>
 
-    <canvas id="nieve" aria-hidden="true"></canvas>
+    <canvas id="confeti" aria-hidden="true"></canvas>
 
     <!-- ══ Cabecera ═══════════════════════════════════════════════ -->
     <header class="cabecera" id="cabecera">
       <div class="cabecera-izq">
         <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
         <nav class="nav" aria-label="Secciones">
-          <a href="#elegir">Arma su regalo</a>
-          <a href="#mas">Más regalos</a>
+          <a href="#elegir">Arma su pedido</a>
+          <a href="#mas">Más productos</a>
           <a href="#opiniones">Opiniones</a>
         </nav>
       </div>
@@ -449,8 +444,8 @@
     </header>
 
     <nav class="menu" id="menu" aria-label="Menú" aria-hidden="true">
-      <a href="#elegir">Arma su regalo</a>
-      <a href="#mas">Más regalos</a>
+      <a href="#elegir">Arma su pedido</a>
+      <a href="#mas">Más productos</a>
       <a href="#pack360">Pack 360°</a>
       <a href="#matax">Matax</a>
       <a href="#opiniones">Opiniones</a>
@@ -461,25 +456,25 @@
     <main>
       <div class="guirnalda-wrap" id="guirnalda" aria-hidden="true"></div>
 
-      <!-- ══ Portada: titular centrado y el árbol con los regalos ══ -->
+      <!-- ══ Portada: titular centrado y el reloj de medianoche con las cajas ══ -->
       <section class="portada" id="inicio">
-        <p class="cuenta-navidad aparece" id="cuenta-navidad">
-          <svg><use href="#i-estrella" /></svg> <span>Edición navideña</span>
+        <p class="cuenta-temporada aparece" id="cuenta-temporada">
+          <svg><use href="#i-estrella" /></svg> <span>Edición Año Nuevo</span>
         </p>
         <h1 class="titulo">
-          <span class="linea pegatina"><span>Navidad</span></span>
+          <span class="linea pegatina"><span>2027</span></span>
           <span class="linea pegatina"><span>sin pulgas,</span></span>
-          <span class="linea bajo"><span>regálale tres meses.</span></span>
+          <span class="linea bajo"><span>empieza el año protegido.</span></span>
         </h1>
 
         <div class="portada-texto aparece">
           <p class="portada-bajada">
-            Una pastilla masticable de Tilin FL protege a tu perro de pulgas, garrapatas y ácaros durante 90 días. El regalo para el que siempre te espera en la
-            puerta.
+            Una pastilla masticable de Tilin FL protege a tu perro de pulgas, garrapatas y ácaros durante 90 días. Llega el verano y llegan las pulgas: que su
+            año empiece sin rascarse.
           </p>
           <div class="portada-botones">
             <a href="#elegir" class="btn btn-principal"
-              ><svg><use href="#i-estrella" /></svg> Elegir su regalo</a
+              ><svg><use href="#i-estrella" /></svg> Elegir su caja</a
             >
             <a href="/catalogo/" class="enlace-catalogo"
               ><svg><use href="#i-libro" /></svg> Ver catálogo</a
@@ -516,12 +511,12 @@
       <div class="cinta" aria-hidden="true">
         <div class="cinta-pista">
           <span
-            >Feliz Navidad <svg><use href="#i-estrella" /></svg> Envío en el día en Lima <svg><use href="#i-estrella" /></svg> A todo el Perú
+            >Feliz 2027 <svg><use href="#i-estrella" /></svg> Envío en el día en Lima <svg><use href="#i-estrella" /></svg> A todo el Perú
             <svg><use href="#i-estrella" /></svg> 3 meses de protección <svg><use href="#i-estrella" /></svg> Fórmula del Dr. Augusto Durand
             <svg><use href="#i-estrella" /></svg>
           </span>
           <span
-            >Feliz Navidad <svg><use href="#i-estrella" /></svg> Envío en el día en Lima <svg><use href="#i-estrella" /></svg> A todo el Perú
+            >Feliz 2027 <svg><use href="#i-estrella" /></svg> Envío en el día en Lima <svg><use href="#i-estrella" /></svg> A todo el Perú
             <svg><use href="#i-estrella" /></svg> 3 meses de protección <svg><use href="#i-estrella" /></svg> Fórmula del Dr. Augusto Durand
             <svg><use href="#i-estrella" /></svg>
           </span>
@@ -532,7 +527,7 @@
       <section class="noventa" aria-labelledby="noventa-titulo">
         <div class="calendario" id="calendario">
           <p class="cal-titulo">
-            <b id="cal-dias">90</b> <span id="noventa-titulo">días de regalo<br />con una sola pastilla</span>
+            <b id="cal-dias">90</b> <span id="noventa-titulo">días protegido<br />con una sola pastilla</span>
           </p>
           <div class="cal-meses" aria-hidden="true">
             <div class="mes">
@@ -548,14 +543,14 @@
               <div class="dias"></div>
             </div>
           </div>
-          <p class="cal-pie">Si se la das esta Navidad, le toca la siguiente a fines de marzo. Con silimarina para cuidar su hígado.</p>
+          <p class="cal-pie">Si se la das en Año Nuevo, le toca la siguiente a inicios de abril. Con silimarina para cuidar su hígado.</p>
         </div>
       </section>
 
-      <!-- ══ Arma su regalo: 3 pasos ═════════════════════════════ -->
+      <!-- ══ Arma su pedido: 3 pasos ═════════════════════════════ -->
       <section class="tienda" id="elegir" aria-labelledby="elegir-titulo">
         <div class="seccion-cabeza">
-          <p class="sobretitulo">Arma su regalo en 3 pasos</p>
+          <p class="sobretitulo">Arma su pedido en 3 pasos</p>
           <h2 id="elegir-titulo">¿Cuánto pesa tu engreído?</h2>
         </div>
 
@@ -611,10 +606,10 @@
         </div>
       </section>
 
-      <!-- ══ Más regalos: mosaico ════════════════════════════════ -->
+      <!-- ══ Más productos: mosaico ════════════════════════════════ -->
       <section class="mas" id="mas" aria-labelledby="mas-titulo">
         <div class="seccion-cabeza">
-          <p class="sobretitulo">Más regalos</p>
+          <p class="sobretitulo">Más productos</p>
           <h2 id="mas-titulo">Para toda la casa, peludos incluidos.</h2>
         </div>
         <div class="mosaico">
@@ -622,7 +617,7 @@
             <div class="pack-foto">
               <img src="/images/tilin-pack360.webp" alt="Cajas del Pack Tilin FL 360°" width="1000" height="892" loading="lazy" />
             </div>
-            <h3 id="pack-titulo">Pack 360°: el regalo completo.</h3>
+            <h3 id="pack-titulo">Pack 360°: protección completa.</h3>
             <p>La antipulgas de siempre más pastillas antiparasitarias internas. Protegido por dentro y por fuera hasta por 3 meses.</p>
             <ol class="pasos">
               <li>
@@ -640,7 +635,7 @@
 
           <article class="tile tile-matax" id="matax" aria-labelledby="matax-titulo">
             <h3 id="matax-titulo">Matax, para la casa en fiestas.</h3>
-            <p>Que ni cucarachas ni hormigas lleguen a la cena de Nochebuena. Del mismo laboratorio.</p>
+            <p>Que ni cucarachas ni hormigas lleguen a la cena de Año Nuevo. Del mismo laboratorio.</p>
             <div class="matax-lista" id="matax-lista"></div>
           </article>
 
@@ -789,7 +784,7 @@
       <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
         <div class="contacto-tarjeta">
           <div class="contacto-texto">
-            <h2 id="contacto-titulo">¿Dudas con la dosis? Escríbenos, también en fiestas.</h2>
+            <h2 id="contacto-titulo">¿Dudas con la dosis? Escríbenos, también en feriados.</h2>
             <div class="contacto-botones">
               <a href="https://wa.me/51969780198" data-whatsapp target="_blank" rel="noopener noreferrer" class="btn btn-principal"
                 ><svg class="ico-marca" aria-hidden="true"><use href="#i-whatsapp" /></svg> WhatsApp</a
@@ -821,10 +816,10 @@
     </main>
 
     <footer class="pie">
-      <p class="pie-deseo">¡Feliz Navidad<br />y próspero 2027!</p>
+      <p class="pie-deseo">¡Feliz 2027!<br />Que sea sin pulgas.</p>
       <nav class="pie-nav" aria-label="Pie de página">
-        <a href="#elegir">Arma su regalo</a>
-        <a href="#mas">Más regalos</a>
+        <a href="#elegir">Arma su pedido</a>
+        <a href="#mas">Más productos</a>
         <a href="#opiniones">Opiniones</a>
         <a href="/catalogo/">Catálogo</a>
       </nav>

@@ -5,9 +5,9 @@
 import "./styles/main.css";
 
 import { iniciarAnalitica } from "./analitica.js";
-import { dibujarDecoracion } from "./navidad/decoracion.js";
-import { iniciarCuenta } from "./navidad/cuenta.js";
-import { iniciarNieve } from "./navidad/nieve.js";
+import { dibujarDecoracion } from "./temporada/decoracion.js";
+import { iniciarCuenta } from "./temporada/cuenta.js";
+import { iniciarConfeti } from "./temporada/confeti.js";
 import { iniciarCarga } from "./ui/carga.js";
 import { prepararCalendario, activarCalendario } from "./ui/calendario.js";
 import { iniciarSelector } from "./ui/selector.js";
@@ -40,7 +40,7 @@ iniciarCarga({
   alTerminar() {
     iniciarRevelado();
     iniciarVideos();
-    iniciarNieve();
+    iniciarConfeti();
     iniciarMascota();
     rutear();
   },

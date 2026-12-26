@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 70;
-  background: rgba(15, 44, 33, 0.5);
+  background: rgba(22, 19, 58, 0.5);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -42,7 +42,7 @@
   height: 5px;
   margin: 10px auto 0;
   border-radius: 9px;
-  background: rgba(15, 44, 33, 0.2);
+  background: rgba(22, 19, 58, 0.2);
 }
 .pedido-cabeza {
   display: flex;
@@ -79,7 +79,7 @@
   grid-template-columns: 1fr auto;
   gap: 4px 12px;
   padding: 14px 0;
-  border-bottom: 1px solid rgba(15, 44, 33, 0.1);
+  border-bottom: 1px solid rgba(22, 19, 58, 0.1);
 }
 .item-nombre {
   font-weight: 600;
@@ -145,7 +145,7 @@
 .pedido-pie {
   padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
   background: #fff;
-  box-shadow: 0 -1px 0 rgba(15, 44, 33, 0.08);
+  box-shadow: 0 -1px 0 rgba(22, 19, 58, 0.08);
 }
 .fila {
   display: flex;

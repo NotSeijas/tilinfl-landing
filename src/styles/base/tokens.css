@@ -1,14 +1,15 @@
 :root {
+  /* Año Nuevo: medianoche, dorado y frambuesa; el amarillo de la suerte como fondo suave */
   --papel: #fbf6ee;
   --hueso: #efe5d4;
-  --tinta: #0f2c21;
-  --tinta-suave: #4b5f55;
-  --rojo: #c8162f;
-  --rojo-osc: #8c0c20;
-  --pino: #145238;
-  --pino-claro: #2f7a55;
-  --menta: #e6efe4;
-  --menta-osc: #b9d2bf;
+  --tinta: #16133a;
+  --tinta-suave: #55536f;
+  --rojo: #d81b55;
+  --rojo-osc: #9b0f3a;
+  --pino: #1d1950;
+  --pino-claro: #3a3591;
+  --menta: #fff3c4;
+  --menta-osc: #f2d77a;
   --sol: #f6c445;
   --sol-osc: #d9a21b;
   --verde: #127a36;

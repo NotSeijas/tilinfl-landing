@@ -1,10 +1,10 @@
-/* ── Pantalla de carga: Nochebuena con Tilín ─────────────────
-   Nieve sobre el pino de noche.
+/* ── Pantalla de carga: Año Nuevo con Tilín ──────────────────
+   Chispas de colores sobre la ciudad a medianoche.
    0.0 s  Tilín (con gorro) se rasca, las pulgas saltan
    0.3 s  cae un regalo a su lado y rebota
    0.9 s  salta la tapa y la pastilla vuela a su boca
    1.25 s un destello dorado espanta a las pulgas
-   1.5 s  baja la bola de navidad "3 meses"
+   1.5 s  baja la esfera "3 meses"
    1.7 s  la marca; al salir, la página se abre en círculo */
 #carga {
   position: fixed;
@@ -14,14 +14,14 @@
   place-content: center;
   justify-items: center;
   gap: 26px;
-  background: radial-gradient(110% 80% at 50% 38%, #1c5a40 0%, #0f3a2a 52%, #07231a 100%);
+  background: radial-gradient(110% 80% at 50% 38%, #2e2a7a 0%, #1b1850 52%, #0b0926 100%);
   clip-path: circle(150% at 50% 42%);
   overflow: hidden;
 }
 html:not(.js) #carga {
   display: none;
 }
-.nieve-carga,
+.chispas-carga,
 .pie::before,
 .tile-pack::before,
 .entrega::before {
@@ -30,25 +30,26 @@ html:not(.js) #carga {
   inset: -100px 0 0;
   pointer-events: none;
   background-image:
-    radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 52%), radial-gradient(2px 2px at 80px 120px, rgba(255, 255, 255, 0.9) 50%, transparent 52%),
-    radial-gradient(4px 4px at 150px 60px, rgba(255, 255, 255, 0.85) 50%, transparent 52%), radial-gradient(2px 2px at 200px 170px, #fff 50%, transparent 52%),
-    radial-gradient(3px 3px at 120px 210px, rgba(255, 255, 255, 0.7) 50%, transparent 52%),
+    radial-gradient(3px 3px at 20px 30px, #f6c445 50%, transparent 52%), radial-gradient(3px 3px at 80px 120px, rgba(255, 122, 162, 0.95) 50%, transparent 52%),
+    radial-gradient(4px 4px at 150px 60px, rgba(255, 255, 255, 0.85) 50%, transparent 52%),
+    radial-gradient(3px 3px at 200px 170px, #ffd95e 50%, transparent 52%),
+    radial-gradient(3px 3px at 120px 210px, rgba(46, 196, 166, 0.9) 50%, transparent 52%),
     radial-gradient(2px 2px at 40px 160px, rgba(255, 255, 255, 0.8) 50%, transparent 52%);
   background-size: 240px 240px;
-  animation: nieva 9s linear infinite;
+  animation: chispea 9s linear infinite;
 }
-.nieve-carga::after {
+.chispas-carga::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
     radial-gradient(5px 5px at 60px 40px, rgba(255, 255, 255, 0.75) 50%, transparent 52%),
-    radial-gradient(4px 4px at 250px 200px, rgba(255, 255, 255, 0.6) 50%, transparent 52%),
+    radial-gradient(4px 4px at 250px 200px, rgba(246, 196, 69, 0.75) 50%, transparent 52%),
     radial-gradient(6px 6px at 170px 300px, rgba(255, 255, 255, 0.55) 50%, transparent 52%);
   background-size: 340px 340px;
-  animation: nieva-lento 6s linear infinite;
+  animation: chispea-lento 6s linear infinite;
 }
-@keyframes nieva {
+@keyframes chispea {
   to {
     background-position:
       30px 240px,
@@ -59,7 +60,7 @@ html:not(.js) #carga {
       -25px 240px;
   }
 }
-@keyframes nieva-lento {
+@keyframes chispea-lento {
   to {
     background-position:
       -40px 340px,
@@ -67,35 +68,27 @@ html:not(.js) #carga {
       -20px 340px;
   }
 }
-/* pinos y suelo nevado */
+/* la ciudad a medianoche */
 #carga::before {
   content: "";
   position: absolute;
   z-index: 1;
   left: 0;
   right: 0;
-  bottom: 40px;
+  bottom: 0;
   height: 150px;
   pointer-events: none;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath d='M30 2 52 34H42L58 60H44L60 84H0L16 60H2L18 34H8z' fill='%23226546'/%3E%3Crect x='26' y='82' width='8' height='8' fill='%23226546'/%3E%3C/svg%3E")
-      left 4% bottom 0 / 70px auto no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath d='M30 2 52 34H42L58 60H44L60 84H0L16 60H2L18 34H8z' fill='%23226546'/%3E%3Crect x='26' y='82' width='8' height='8' fill='%23226546'/%3E%3C/svg%3E")
-      left 18% bottom 0 / 44px auto no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath d='M30 2 52 34H42L58 60H44L60 84H0L16 60H2L18 34H8z' fill='%23226546'/%3E%3Crect x='26' y='82' width='8' height='8' fill='%23226546'/%3E%3C/svg%3E")
-      right 6% bottom 0 / 84px auto no-repeat,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Cpath d='M30 2 52 34H42L58 60H44L60 84H0L16 60H2L18 34H8z' fill='%23226546'/%3E%3Crect x='26' y='82' width='8' height='8' fill='%23226546'/%3E%3C/svg%3E")
-      right 24% bottom 0 / 40px auto no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V70h22V48h18v22h14V30h26v40h12V58h20v62h10V40l14-12 14 12v80h12V62h24V20h8V8h6v12h8v100h14V54h22v18h16V36h30v84h10V66h20V44h18v76h18V58h24v62z' fill='%230f0c2e'/%3E%3Cg fill='%23f6c445' opacity='.75'%3E%3Crect x='60' y='40' width='5' height='6'/%3E%3Crect x='70' y='52' width='5' height='6'/%3E%3Crect x='164' y='50' width='5' height='6'/%3E%3Crect x='212' y='34' width='5' height='6'/%3E%3Crect x='212' y='60' width='5' height='6'/%3E%3Crect x='306' y='48' width='5' height='6'/%3E%3Crect x='318' y='70' width='5' height='6'/%3E%3C/g%3E%3C/svg%3E")
+    center bottom / 100% 100% no-repeat;
 }
 #carga::after {
   content: "";
   position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -60px;
-  height: 140px;
-  border-radius: 50% 50% 0 0;
-  background: linear-gradient(#fff, #e7f0ee);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background: #0f0c2e;
   z-index: 1;
 }
 
@@ -171,7 +164,7 @@ html:not(.js) #carga {
   position: absolute;
   left: 0;
   right: 0;
-  border: 2.5px solid #0a2219;
+  border: 2.5px solid #120f30;
 }
 .regalo-caja {
   bottom: 0;
@@ -185,7 +178,7 @@ html:not(.js) #carga {
   left: -4px;
   right: -4px;
   border-radius: 5px;
-  background: linear-gradient(90deg, transparent 42%, var(--sol) 42% 58%, transparent 58%), #e23a4c;
+  background: linear-gradient(90deg, transparent 42%, var(--sol) 42% 58%, transparent 58%), #ef3f74;
   animation: tapa 520ms var(--salida) 880ms forwards;
 }
 .regalo-tapa::before,
@@ -195,7 +188,7 @@ html:not(.js) #carga {
   bottom: 100%;
   width: 18px;
   height: 13px;
-  border: 2.5px solid #0a2219;
+  border: 2.5px solid #120f30;
   border-radius: 50% 50% 0 50%;
   background: var(--sol);
 }
@@ -400,7 +393,7 @@ html:not(.js) #carga {
   }
 }
 
-/* Bola de navidad "3 meses" colgando */
+/* Esfera "3 meses" colgando */
 .bola {
   position: absolute;
   z-index: 2;

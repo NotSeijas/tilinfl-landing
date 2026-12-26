@@ -1,4 +1,4 @@
-/** "Arma su regalo": peso → talla → cantidad → agregar al pedido. */
+/** "Arma su pedido": peso → talla → cantidad → agregar al pedido. */
 import { TILIN, PRESENTACIONES, tallaDe } from "../data/catalogo.js";
 import { FRASES_TALLA } from "../data/textos.js";
 import { $, $$, el, sinMovimiento } from "../lib/dom.js";

@@ -19,7 +19,7 @@ body {
   font: 400 17px/1.55 var(--texto);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  background: var(--papel) radial-gradient(circle at 1px 1px, rgba(15, 44, 33, 0.07) 1.2px, transparent 1.6px) 0 0 / 26px 26px;
+  background: var(--papel) radial-gradient(circle at 1px 1px, rgba(22, 19, 58, 0.07) 1.2px, transparent 1.6px) 0 0 / 26px 26px;
 }
 body.sin-scroll {
   overflow: hidden;
@@ -128,18 +128,21 @@ p {
   .sello,
   .pie-corre,
   .cinta-pista,
-  .luz,
+  .banderin,
   .arbol *,
-  .nieve-carga,
-  .nieve-carga::after,
+  .chispas-carga,
+  .chispas-carga::after,
   .pie::before,
   .tile-pack::before,
   .entrega::before,
-  .cuenta-navidad svg {
+  .cuenta-temporada svg {
     animation: none !important;
   }
-  #nieve {
+  #confeti {
     display: none;
+  }
+  .reloj .fuego {
+    opacity: 1;
   }
 }
 .sprite {
