@@ -36,59 +36,42 @@ export function cambiar(items, clave, delta) {
 }
 
 /**
- * Líneas con precio final. Promo: desde 6 pastillas del mismo tamaño en el
- * pedido, cada unidad suelta pasa al precio promo.
+ * Pastillas Tilin FL del pedido. Igual que en el sistema de facturación,
+ * los 3 tamaños (Pequeño, Mediano, Grande) se suman entre sí para el precio
+ * por mayor y para la bonificación.
+ */
+export const pastillasTilin = (lineas) => lineas.reduce((s, l) => s + (l.talla ? l.unidades * l.cant : 0), 0);
+
+/**
+ * Líneas con precio final. Desde 6 pastillas Tilin FL en el pedido (sumando
+ * tamaños), cada unidad suelta pasa al precio por mayor de su tamaño.
  */
 export function conPrecios(items) {
   const lineas = items.map((i) => ({ ...i, ...resolver(i.clave) }));
-  const unidades = {};
-  lineas.forEach((l) => {
-    unidades[l.producto] = (unidades[l.producto] ?? 0) + l.unidades * l.cant;
-  });
+  const mayoreo = pastillasTilin(lineas) >= PROMO_DESDE;
   return lineas.map((l) => {
-    const talla = Object.values(TILIN).find((t) => t.nombre === l.producto);
-    const promo = l.unidades === 1 && Boolean(talla) && unidades[l.producto] >= PROMO_DESDE;
-    const precio = promo ? talla.promo : l.precio;
+    const promo = l.unidades === 1 && Boolean(l.talla) && mayoreo;
+    const precio = promo ? TILIN[l.talla].promo : l.precio;
     return { ...l, precio, promo, subtotal: precio * l.cant };
   });
 }
 
-/** Presentaciones con regalo, de la más grande a la más chica. */
-const ESCALA_REGALO = PRESENTACIONES.filter((p) => p.regalo).sort((a, b) => b.n - a.n);
+/** Tramos de bonificación, del más alto al más bajo (mismos del sistema: 144 → 12, 288 → 48, 600 → 120). */
+const TRAMOS_REGALO = PRESENTACIONES.filter((p) => p.regalo).sort((a, b) => b.n - a.n);
+
+/** Pastillas de regalo para un total de pastillas Tilin FL: el tramo más alto alcanzado (no se acumulan). */
+export function regaloPorPastillas(total) {
+  return TRAMOS_REGALO.find((t) => total >= t.n)?.regalo ?? 0;
+}
 
 /**
- * Pastillas de regalo para un total de pastillas del mismo tamaño. Se arma
- * como si se compraran las presentaciones más grandes posibles:
- * 144 → 12, 288 → 48, 432 (288 + 144) → 60, 1200 (600 + 600) → 240.
+ * Bonificación del pedido (0 o 1 elemento). Se gana con el total de los 3
+ * tamaños; el cliente elige en qué tamaño la recibe al coordinar por WhatsApp.
  */
-export function regaloPorPastillas(total) {
-  let resto = Math.max(0, Math.floor(total));
-  let regalo = 0;
-  for (const p of ESCALA_REGALO) {
-    const veces = Math.floor(resto / p.n);
-    regalo += veces * p.regalo;
-    resto -= veces * p.n;
-  }
-  return regalo;
-}
-
-/** Pastillas por tamaño en unas líneas con precio (p, m, g → total). */
-export function pastillasPorTalla(lineas) {
-  const total = {};
-  lineas.forEach((l) => {
-    if (l.talla) total[l.talla] = (total[l.talla] ?? 0) + l.unidades * l.cant;
-  });
-  return total;
-}
-
-/** Bonificaciones del pedido: una por tamaño que llegue a una presentación con regalo. */
 export function bonificaciones(lineas) {
-  return Object.entries(pastillasPorTalla(lineas))
-    .map(([talla, pastillas]) => {
-      const regalo = regaloPorPastillas(pastillas);
-      return { talla, titulo: TILIN[talla].titulo, pastillas, regalo, texto: textoRegalo(regalo) };
-    })
-    .filter((b) => b.regalo > 0);
+  const pastillas = pastillasTilin(lineas);
+  const regalo = regaloPorPastillas(pastillas);
+  return regalo ? [{ titulo: "Tilin FL", pastillas, regalo, texto: textoRegalo(regalo) }] : [];
 }
 
 export const resumen = (lineas) => ({

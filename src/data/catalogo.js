@@ -3,7 +3,7 @@
  * claves y cantidades, y los precios se recalculan siempre desde aquí.
  */
 
-/** Antipulgas Tilin FL por tamaño. `promo` = precio por pastilla desde 6 unidades. */
+/** Antipulgas Tilin FL por tamaño. `promo` = precio por mayor (desde 6 pastillas, sumando tamaños). */
 export const TILIN = Object.freeze({
   p: {
     nombre: "Tilin Perros 4.5 a 10 kg",
@@ -39,7 +39,7 @@ export const TILIN = Object.freeze({
 
 /**
  * Presentaciones del catálogo. Todas cobran el precio promo por pastilla.
- * `regalo` = pastillas de regalo al llegar a esa cantidad (del mismo tamaño).
+ * `regalo` = pastillas de regalo al llegar a esa cantidad (sumando los 3 tamaños; se da el tramo más alto).
  */
 export const PRESENTACIONES = Object.freeze([
   { n: 6, nombre: "Pack de 6", base: true },
@@ -74,7 +74,7 @@ export const MATAX_OPCIONES = Object.freeze([
   { t: "12 unid.", n: 12 },
 ]);
 
-/** Unidades sueltas del mismo tamaño desde las que se aplica el precio promo. */
+/** Pastillas Tilin FL (sumando los 3 tamaños) desde las que se aplica el precio por mayor. */
 export const PROMO_DESDE = 6;
 
 /** Talla según el peso del perro en kg. */

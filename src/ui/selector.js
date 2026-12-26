@@ -5,7 +5,7 @@ import { $, $$, el, icono as svgIcono, sinMovimiento } from "../lib/dom.js";
 import { miles } from "../lib/formato.js";
 import { pedido } from "../pedido/estado.js";
 import { claveTilin, nombrePresentacion } from "../pedido/lineas.js";
-import { agregarVarios, conPrecios, pastillasPorTalla, regaloPorPastillas } from "../pedido/carrito.js";
+import { agregarVarios, conPrecios, pastillasTilin, regaloPorPastillas } from "../pedido/carrito.js";
 import * as mascota from "./mascota.js";
 
 let talla = "m";
@@ -93,18 +93,18 @@ function pintarResumen() {
         promo = promo || l.promo;
       }
     });
-  const delTamano = pastillasPorTalla(lineas)[talla] ?? 0;
-  const regalo = regaloPorPastillas(delTamano);
+  const enTotal = pastillasTilin(lineas);
+  const regalo = regaloPorPastillas(enTotal);
   const notas = [];
-  if (promo) notas.push(el("span", { className: "resumen-promo", text: `Precio promo aplicado: S/ ${d.promo.toFixed(2)} c/u` }));
-  else if (sueltas && delTamano < PROMO_DESDE)
+  if (promo) notas.push(el("span", { className: "resumen-promo", text: `Precio por mayor aplicado: S/ ${d.promo.toFixed(2)} c/u` }));
+  else if (sueltas && enTotal < PROMO_DESDE)
     notas.push(
       el("span", {
         className: "resumen-pista",
-        text: `Desde ${PROMO_DESDE} pastillas pagas S/ ${d.promo.toFixed(2)} c/u (te faltan ${PROMO_DESDE - delTamano})`,
+        text: `Desde ${PROMO_DESDE} pastillas (puedes combinar tamaños) pagas S/ ${d.promo.toFixed(2)} c/u. Te faltan ${PROMO_DESDE - enTotal}.`,
       }),
     );
-  if (regalo) notas.push(el("span", { className: "resumen-regalo", text: `Bonificación: ${textoRegalo(regalo)}` }));
+  if (regalo) notas.push(el("span", { className: "resumen-regalo", text: `Bonificación: ${textoRegalo(regalo)} (tú eliges el tamaño)` }));
   caja.replaceChildren(
     el("span", { className: "resumen-total" }, [
       el("span", { text: `${pastillas} ${pastillas === 1 ? "pastilla" : "pastillas"}` }),

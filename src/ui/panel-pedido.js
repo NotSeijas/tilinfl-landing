@@ -19,7 +19,7 @@ function filaLinea(l) {
   const nombre = el(
     "span",
     { className: "item-nombre", text: l.nombre },
-    l.promo ? el("span", { className: "item-promo", text: "Precio promo desde 6 unidades" }) : null,
+    l.promo ? el("span", { className: "item-promo", text: "Precio por mayor desde 6 unidades" }) : null,
   );
   const boton = (etiqueta, nombreIcono, delta) =>
     el("button", { type: "button", "aria-label": etiqueta, on: { click: () => pedido.cambiar(l.clave, delta) } }, icono(nombreIcono));
@@ -57,7 +57,10 @@ function pintar(datos) {
   $("pedido-lista").replaceChildren(...(cuenta ? lineas.map(filaLinea) : [vacio()]));
   $("pedido-bonos").replaceChildren(
     ...bonos.map((b) =>
-      el("div", { className: "fila bono" }, [el("span", { text: `Regalo ${b.titulo}` }), el("strong", { text: b.texto.replace(" de regalo", "") })]),
+      el("div", { className: "fila bono" }, [
+        el("span", { text: `Regalo ${b.titulo} (tú eliges el tamaño)` }),
+        el("strong", { text: b.texto.replace(" de regalo", "") }),
+      ]),
     ),
   );
 

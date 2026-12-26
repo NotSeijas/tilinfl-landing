@@ -52,7 +52,7 @@ describe("carrito", () => {
     expect(agregar([], "no-existe")).toEqual([]);
   });
 
-  it("aplica la promo a las unidades sueltas desde 6 del mismo tamaño", () => {
+  it("precio por mayor para las unidades sueltas desde 6 pastillas", () => {
     const sinPromo = conPrecios([{ clave: "m-1", cant: 5 }]);
     expect(sinPromo[0]).toMatchObject({ precio: 40, promo: false });
 
@@ -94,31 +94,52 @@ describe("combinar presentaciones", () => {
     expect(resumen(lineas).total).toBe(90 + 180);
   });
 
-  it("la promo no se mezcla entre tamaños", () => {
+  it("como en el sistema: los 3 tamaños se suman para el precio por mayor", () => {
     const lineas = conPrecios([
       { clave: "g-1", cant: 2 },
       { clave: "m-1", cant: 4 },
     ]);
-    expect(lineas.every((l) => !l.promo)).toBe(true);
+    expect(lineas.map((l) => l.precio)).toEqual([30, 27.5]);
+    expect(conPrecios([{ clave: "p-1", cant: 5 }])[0].promo).toBe(false);
   });
 
-  it("regalo según el total de pastillas del mismo tamaño", () => {
+  it("Pack 360 y Matax no cuentan para el mayoreo de Tilin FL", () => {
+    const lineas = conPrecios([
+      { clave: "m-1", cant: 3 },
+      { clave: "pack-0", cant: 5 },
+      { clave: "matax-0-6", cant: 1 },
+    ]);
+    expect(lineas[0]).toMatchObject({ precio: 40, promo: false });
+  });
+
+  it("regalo: el tramo más alto alcanzado, igual que el sistema (no se acumulan)", () => {
     expect(regaloPorPastillas(143)).toBe(0);
     expect(regaloPorPastillas(144)).toBe(12);
+    expect(regaloPorPastillas(287)).toBe(12);
     expect(regaloPorPastillas(288)).toBe(48);
-    expect(regaloPorPastillas(432)).toBe(60);
+    expect(regaloPorPastillas(599)).toBe(48);
     expect(regaloPorPastillas(600)).toBe(120);
-    expect(regaloPorPastillas(1200)).toBe(240);
+    expect(regaloPorPastillas(1200)).toBe(120);
   });
 
   it("12 docenas armadas con docenas sueltas también reciben su regalo", () => {
     const bonos = bonificaciones(conPrecios([{ clave: "p-12", cant: 12 }]));
-    expect(bonos).toEqual([{ talla: "p", titulo: "Tilin FL Pequeño", pastillas: 144, regalo: 12, texto: "+1 docena de regalo" }]);
+    expect(bonos).toEqual([{ titulo: "Tilin FL", pastillas: 144, regalo: 12, texto: "+1 docena de regalo" }]);
   });
 
   it("dos paquetes de 144 cuentan como 288 (+4 docenas, no +2)", () => {
     const bonos = bonificaciones(conPrecios([{ clave: "m-144", cant: 2 }]));
     expect(bonos[0]).toMatchObject({ pastillas: 288, regalo: 48, texto: "+4 docenas de regalo" });
+  });
+
+  it("la bonificación también suma tamaños: 72 Pequeño + 72 Grande = +1 docena", () => {
+    const bonos = bonificaciones(
+      conPrecios([
+        { clave: "p-72", cant: 1 },
+        { clave: "g-72", cant: 1 },
+      ]),
+    );
+    expect(bonos).toEqual([{ titulo: "Tilin FL", pastillas: 144, regalo: 12, texto: "+1 docena de regalo" }]);
   });
 });
 
@@ -141,7 +162,7 @@ describe("WhatsApp", () => {
   it("incluye la bonificación en el mensaje", () => {
     const lineas = conPrecios([{ clave: "g-144", cant: 1 }]);
     const texto = mensajePedido(lineas, resumen(lineas).total, bonificaciones(lineas));
-    expect(texto).toContain("- Bonificación Tilin FL Grande: +1 docena de regalo (por 144 pastillas)");
+    expect(texto).toContain("- Bonificación Tilin FL: +1 docena de regalo (por 144 pastillas; el tamaño lo coordino por aquí)");
   });
 });
 
