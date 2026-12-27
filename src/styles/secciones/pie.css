@@ -2,7 +2,7 @@
 .pie {
   position: relative;
   overflow: hidden;
-  padding: 80px 16px 120px;
+  padding: 80px 16px 150px;
   background: linear-gradient(180deg, var(--pino), var(--tinta));
   color: #cfcbe8;
   text-align: center;
@@ -32,16 +32,24 @@
   font-size: 0.95rem;
   text-decoration: none;
 }
+/* Perrito que cruza el pie. El GIF tiene mucho borde transparente (el perro ocupa ~45 % del cuadro),
+   por eso el ancho es grande y va pegado abajo. */
 .pie-corre {
   position: absolute !important;
-  bottom: 18px;
+  bottom: -26px;
   left: 0;
-  width: 64px;
+  width: 170px;
   animation: corre 14s linear infinite;
+}
+@media (min-width: 980px) {
+  .pie-corre {
+    width: 210px;
+    bottom: -32px;
+  }
 }
 @keyframes corre {
   from {
-    transform: translateX(-80px);
+    transform: translateX(-210px);
   }
   to {
     transform: translateX(calc(100vw + 20px));
