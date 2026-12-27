@@ -1,0 +1,307 @@
+<!doctype html>
+<!--
+  Imagen para compartir el enlace (og:image, 1200×630) en WhatsApp, Facebook, Messenger.
+  Se genera con:  npm run og   (abre esta página en Chrome sin ventana y guarda public/images/og-tilin.jpg)
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Rubik;
+        font-weight: 900;
+        src: url("../../node_modules/@fontsource/rubik/files/rubik-latin-900-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Rubik;
+        font-weight: 800;
+        src: url("../../node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Fraunces;
+        font-style: italic;
+        font-weight: 800;
+        src: url("../../node_modules/@fontsource/fraunces/files/fraunces-latin-800-italic.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: Onest;
+        font-weight: 600;
+        src: url("../../node_modules/@fontsource/onest/files/onest-latin-600-normal.woff2") format("woff2");
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        font-family: Onest, sans-serif;
+        color: #fff;
+        background:
+          radial-gradient(60% 80% at 74% 46%, rgba(246, 196, 69, 0.28) 0%, transparent 60%),
+          radial-gradient(120% 100% at 30% 20%, #2e2a7a 0%, #1b1850 50%, #0b0926 100%);
+      }
+      /* confeti */
+      .confeti i {
+        position: absolute;
+        width: 10px;
+        height: 16px;
+        border-radius: 2px;
+      }
+      .ciudad {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 120px;
+      }
+      .izq {
+        position: absolute;
+        left: 64px;
+        top: 42px;
+        width: 620px;
+      }
+      .logo {
+        width: 196px;
+        display: block;
+        filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
+      }
+      .pastilla {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 22px;
+        padding: 9px 18px 9px 14px;
+        border-radius: 999px;
+        background: #d81b55;
+        border: 3px solid #120f30;
+        box-shadow: 0 5px 0 #120f30;
+        font-size: 22px;
+      }
+      .pastilla svg {
+        width: 24px;
+        height: 24px;
+      }
+      h1 {
+        margin-top: 18px;
+        font: 900 100px/0.92 Rubik, sans-serif;
+        letter-spacing: -0.02em;
+      }
+      h1 span {
+        display: inline-block;
+        color: #fff;
+        -webkit-text-stroke: 0.15em #d81b55;
+        paint-order: stroke fill;
+        text-shadow: 0 0.07em 0 #d81b55;
+      }
+      h1 span + span {
+        -webkit-text-stroke-color: #f6c445;
+        text-shadow: 0 0.07em 0 #c99a1e;
+        color: #1b1850;
+      }
+      .bajo {
+        margin-top: 14px;
+        font: italic 800 46px/1 Fraunces, serif;
+        color: #f6c445;
+      }
+      .datos {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 26px;
+      }
+      .datos b {
+        padding: 10px 16px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.22);
+        font: 600 20px/1 Onest, sans-serif;
+        white-space: nowrap;
+      }
+      .datos b em {
+        font-style: normal;
+        color: #f6c445;
+        font-family: Rubik;
+        font-weight: 800;
+      }
+      /* derecha: reloj, cajas y Tilín */
+      .escena {
+        position: absolute;
+        right: 30px;
+        top: 40px;
+        width: 520px;
+        height: 560px;
+      }
+      .reloj {
+        position: absolute;
+        left: 62px;
+        top: -6px;
+        width: 400px;
+      }
+      .caja {
+        position: absolute;
+        bottom: 46px;
+        width: 128px;
+        filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 10px 0 #120f30);
+      }
+      .caja.p {
+        left: 62px;
+        rotate: -12deg;
+        bottom: 40px;
+      }
+      .caja.m {
+        left: 178px;
+        width: 146px;
+        z-index: 2;
+        bottom: 58px;
+      }
+      .caja.g {
+        left: 306px;
+        rotate: 11deg;
+        bottom: 40px;
+      }
+      .tilin {
+        position: absolute;
+        z-index: 3;
+        right: -18px;
+        bottom: 6px;
+        width: 175px;
+      }
+      .tilin img {
+        width: 100%;
+        filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.45));
+      }
+      .tilin svg {
+        position: absolute;
+        left: 22%;
+        top: -10%;
+        width: 60%;
+        rotate: 10deg;
+      }
+      .url {
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: #f6c445;
+        color: #120f30;
+        border: 3px solid #120f30;
+        box-shadow: 0 5px 0 #120f30;
+        font: 800 26px/1 Rubik, sans-serif;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="confeti" id="confeti"></div>
+
+    <svg class="ciudad" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M0 120V76h40V50h34v26h26V36h48v40h22V62h36v58h18V42l26-14 26 14v78h22V66h44V24h14V10h12v14h14v96h26V58h40v20h30V40h56v80h18V70h36V48h34v72h34V62h44v58h40V44h30v28h36V30h22V16h10v14h22v90h30V56h44v22h28V38h52v82h24V64h40V40h30v80h36V70h40v50z"
+        fill="#0f0c2e"
+      />
+    </svg>
+
+    <div class="izq">
+      <img class="logo" src="../../public/images/logo-tilin.webp" alt="" />
+      <p class="pastilla">
+        <svg viewBox="0 0 24 24"><path d="M12 2.5l2.8 6 6.6.7-4.9 4.5 1.4 6.5L12 16.9l-5.9 3.3 1.4-6.5L2.6 9.2l6.6-.7z" fill="#f6c445" /></svg>
+        Edición Año Nuevo
+      </p>
+      <h1><span>2027</span> <span>sin pulgas</span></h1>
+      <p class="bajo">empieza el año protegido.</p>
+      <div class="datos">
+        <span class="url">draugustodurand.com</span>
+        <b><em>1</em> pastilla = <em>3</em> meses</b>
+      </div>
+    </div>
+
+    <div class="escena">
+      <svg class="reloj" viewBox="0 0 300 300" aria-hidden="true">
+        <g id="fuegos"></g>
+        <circle cx="150" cy="150" r="112" fill="#f6c445" stroke="#120f30" stroke-width="5" />
+        <circle cx="150" cy="150" r="103" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round" />
+        <circle cx="150" cy="150" r="93" fill="#fffaf0" stroke="#120f30" stroke-width="5" />
+        <g id="marcas" stroke="#120f30" stroke-linecap="round"></g>
+        <text x="150" y="98" text-anchor="middle" font-family="Rubik" font-weight="900" font-size="26" fill="#120f30">12</text>
+        <path d="M150 150V102" stroke="#120f30" stroke-width="9" stroke-linecap="round" />
+        <path d="M150 162V76" stroke="#d81b55" stroke-width="6" stroke-linecap="round" />
+        <circle cx="150" cy="150" r="9" fill="#d81b55" stroke="#120f30" stroke-width="3" />
+      </svg>
+      <img class="caja p" src="../../public/images/tilin-pequeno.webp" alt="" />
+      <img class="caja g" src="../../public/images/tilin-grande.webp" alt="" />
+      <img class="caja m" src="../../public/images/tilin-mediano.webp" alt="" />
+      <div class="tilin">
+        <img src="../../public/images/mascota.webp" alt="" />
+        <svg viewBox="0 0 120 92" aria-hidden="true">
+          <path d="M30 80 64 10l30 68c-20 8-44 9-64 2z" fill="#d81b55" stroke="#120f30" stroke-width="4" stroke-linejoin="round" />
+          <path d="M53.2 32.2 73 31.6l3.6 8.6-27.7.9zM42.4 54.4 82 53.2l3.6 8.6-47.5 1.5z" fill="#f6c445" />
+          <path d="M30 80 64 10l30 68" fill="none" stroke="#120f30" stroke-width="4" stroke-linejoin="round" />
+          <path d="M24 80q6 8 12 2q6 8 12 2q6 8 12 2q6 8 12 2q6 8 12 2q6 7 14-4" fill="#fff3c4" stroke="#120f30" stroke-width="3.5" stroke-linejoin="round" />
+          <circle cx="64" cy="10" r="9" fill="#f6c445" stroke="#120f30" stroke-width="3.5" />
+        </svg>
+      </div>
+    </div>
+
+
+    <script>
+      // Confeti fijo (misma semilla siempre, para que la imagen salga igual cada vez)
+      let semilla = 7;
+      const azar = () => ((semilla = (semilla * 16807) % 2147483647) - 1) / 2147483646;
+      const colores = ["#f6c445", "#ffd95e", "#d81b55", "#ff7aa2", "#ffffff", "#2ec4a6", "#7b74ff"];
+      const caja = document.getElementById("confeti");
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElement("i");
+        const x = azar() * 1200;
+        const y = azar() * 520;
+        if (x > 40 && x < 660 && y > 40 && y < 470 && azar() < 0.85) continue; // deja limpio el texto
+        c.style.left = x + "px";
+        c.style.top = y + "px";
+        c.style.background = colores[Math.floor(azar() * colores.length)];
+        c.style.rotate = Math.floor(azar() * 180) + "deg";
+        c.style.opacity = 0.55 + azar() * 0.45;
+        if (azar() < 0.3) Object.assign(c.style, { width: "9px", height: "9px", borderRadius: "50%" });
+        caja.append(c);
+      }
+      // Marcas del reloj
+      const NS = "http://www.w3.org/2000/svg";
+      const marcas = document.getElementById("marcas");
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+        const larga = i % 3 === 0;
+        const r1 = larga ? 66 : 74;
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", `M${150 + Math.cos(a) * r1} ${150 + Math.sin(a) * r1}L${150 + Math.cos(a) * 84} ${150 + Math.sin(a) * 84}`);
+        p.setAttribute("stroke-width", larga ? 7 : 4);
+        marcas.append(p);
+      }
+      // Fuegos artificiales alrededor del reloj
+      const fuegos = document.getElementById("fuegos");
+      [
+        [26, 40, 34, "#ff7aa2"],
+        [278, 30, 30, "#2ec4a6"],
+        [290, 200, 22, "#f6c445"],
+        [10, 210, 20, "#d81b55"],
+      ].forEach(([cx, cy, r, color]) => {
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          const l = document.createElementNS(NS, "path");
+          l.setAttribute("d", `M${cx + Math.cos(a) * r * 0.35} ${cy + Math.sin(a) * r * 0.35}L${cx + Math.cos(a) * r} ${cy + Math.sin(a) * r}`);
+          l.setAttribute("stroke", color);
+          l.setAttribute("stroke-width", 3.5);
+          l.setAttribute("stroke-linecap", "round");
+          fuegos.append(l);
+          const d = document.createElementNS(NS, "circle");
+          d.setAttribute("cx", cx + Math.cos(a) * r * 1.22);
+          d.setAttribute("cy", cy + Math.sin(a) * r * 1.22);
+          d.setAttribute("r", 2.6);
+          d.setAttribute("fill", color);
+          fuegos.append(d);
+        }
+      });
+    </script>
+  </body>
+</html>
