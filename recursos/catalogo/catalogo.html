@@ -1,0 +1,408 @@
+<!doctype html>
+<!--
+  Catálogo Tilin FL en PDF (A4, 6 páginas).
+  Se genera con:  npm run catalogo   (abre esta página en Chrome sin ventana y guarda
+  public/catalogo/catalogo-tilin-fl.pdf). Los precios deben coincidir con src/data/catalogo.js.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Catálogo Tilin FL — Corporación Plop</title>
+    <style>
+      @font-face { font-family: Rubik; font-weight: 500; src: url("../../node_modules/@fontsource/rubik/files/rubik-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: Rubik; font-weight: 700; src: url("../../node_modules/@fontsource/rubik/files/rubik-latin-700-normal.woff2") format("woff2"); }
+      @font-face { font-family: Rubik; font-weight: 800; src: url("../../node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2") format("woff2"); }
+      @font-face { font-family: Rubik; font-weight: 900; src: url("../../node_modules/@fontsource/rubik/files/rubik-latin-900-normal.woff2") format("woff2"); }
+      @font-face { font-family: Onest; font-weight: 400; src: url("../../node_modules/@fontsource/onest/files/onest-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: Onest; font-weight: 500; src: url("../../node_modules/@fontsource/onest/files/onest-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: Onest; font-weight: 700; src: url("../../node_modules/@fontsource/onest/files/onest-latin-700-normal.woff2") format("woff2"); }
+
+      @page { size: A4; margin: 0; }
+      :root {
+        --papel: #fbf6ee;
+        --hueso: #efe5d4;
+        --tinta: #16133a;
+        --tinta-suave: #55536f;
+        --rojo: #d81b55;
+        --pino: #1d1950;
+        --sol: #f6c445;
+        --menta: #fff3c4;
+        --p: #1f56c8;
+        --m: #dd1a62;
+        --g: #127a36;
+        --pack: #7a2fb8;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { background: #888; }
+      body {
+        font-family: Onest, system-ui, sans-serif;
+        color: var(--tinta);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .pagina {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        background: var(--papel);
+        padding: 14mm 14mm 0;
+        display: flex;
+        flex-direction: column;
+        page-break-after: always;
+        break-after: page;
+      }
+      .pagina:last-child { page-break-after: auto; break-after: auto; }
+      @media screen { .pagina { margin: 12px auto; box-shadow: 0 4px 20px #0005; } }
+
+      h1, h2, h3, .num, .precio { font-family: Rubik, system-ui, sans-serif; }
+      h2 { font-size: 30pt; font-weight: 900; line-height: 1.05; letter-spacing: -0.01em; }
+      h2 small { display: block; font-family: Onest; font-weight: 500; font-size: 12.5pt; color: var(--tinta-suave); letter-spacing: 0; margin-top: 5px; }
+      .marca { color: var(--rojo); }
+
+      /* Barra superior y pie de cada página */
+      .cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9mm; }
+      .cabecera img { height: 15mm; }
+      .cabecera span { font: 700 9pt Onest; color: var(--tinta-suave); text-align: right; line-height: 1.35; }
+      .pie {
+        margin-top: auto;
+        margin-left: -14mm;
+        margin-right: -14mm;
+        padding: 4mm 14mm;
+        background: var(--pino);
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        font: 500 9.5pt Onest;
+      }
+      .pie b { color: var(--sol); }
+
+      /* ---------- Portada ---------- */
+      .portada { background: var(--pino); color: #fff; padding: 0; }
+      .portada .arriba { padding: 13mm 14mm 0; display: flex; justify-content: space-between; align-items: flex-start; }
+      .portada .logo { width: 82mm; background: #fff; border-radius: 9mm; padding: 4mm 6mm; }
+      .portada .sello { width: 30mm; border-radius: 50%; }
+      .portada .titulo { padding: 10mm 14mm 0; }
+      .portada .titulo p.antes { font: 800 13pt Rubik; letter-spacing: 0.18em; color: var(--sol); text-transform: uppercase; }
+      .portada h1 { font-size: 54pt; font-weight: 900; line-height: 0.95; margin-top: 2mm; }
+      .portada .sub { font: 500 15pt Onest; margin-top: 5mm; max-width: 150mm; line-height: 1.35; color: #e7e5ff; }
+      .portada .sub b { color: #fff; }
+      .portada .cajas { display: flex; justify-content: center; align-items: flex-end; gap: 6mm; margin-top: 9mm; }
+      .portada .cajas img { height: 80mm; filter: drop-shadow(0 6px 10px #0007); }
+      .portada .cajas img:nth-child(2) { height: 88mm; }
+      .portada .vigencia {
+        position: absolute; left: 14mm; right: 14mm; bottom: 30mm;
+        background: var(--sol); color: var(--tinta);
+        border-radius: 6mm; padding: 5mm 7mm;
+        display: flex; align-items: center; justify-content: space-between;
+      }
+      .portada .vigencia b { font: 900 19pt Rubik; display: block; }
+      .portada .vigencia span { font: 500 11pt Onest; }
+      .portada .vigencia .tag { font: 800 11pt Rubik; background: var(--tinta); color: var(--sol); border-radius: 99px; padding: 2.5mm 5mm; white-space: nowrap; }
+      .portada .abajo { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 14mm 10mm; display: flex; justify-content: space-between; font: 700 10.5pt Onest; color: #cfcdf5; }
+
+      /* ---------- Elige por peso ---------- */
+      .tallas { display: flex; flex-direction: column; gap: 4.5mm; margin-top: 6mm; }
+      .talla {
+        display: grid; grid-template-columns: 22mm 1fr 52mm; align-items: center; gap: 6mm;
+        background: #fff; border-radius: 6mm; padding: 3mm 6mm 3mm 4mm;
+        border: 2.5px solid var(--c); box-shadow: 0 5px 0 var(--c);
+      }
+      .talla img { width: 22mm; height: 32mm; object-fit: contain; }
+      .talla .peso { display: inline-block; background: var(--c); color: #fff; font: 800 12pt Rubik; padding: 1.4mm 4mm; border-radius: 99px; }
+      .talla h3 { font-size: 20pt; font-weight: 900; margin-top: 2.5mm; }
+      .talla p { font-size: 10.5pt; color: var(--tinta-suave); margin-top: 1mm; line-height: 1.35; }
+      .talla .precios { text-align: right; }
+      .talla .precio { font-size: 30pt; font-weight: 900; line-height: 1; color: var(--c); }
+      .talla .precio small { font: 700 10pt Onest; color: var(--tinta-suave); }
+      .talla .mayor { margin-top: 3mm; background: var(--menta); border-radius: 3mm; padding: 2mm 3mm; font: 500 9.5pt Onest; line-height: 1.3; text-align: center; }
+      .talla .mayor b { font: 900 14pt Rubik; display: block; color: var(--tinta); }
+
+      .regla {
+        margin-top: 7mm; background: var(--tinta); color: #fff; border-radius: 6mm; padding: 5mm 6mm;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 7mm;
+      }
+      .regla h3 { font-size: 15pt; font-weight: 900; color: var(--sol); margin-bottom: 2mm; }
+      .regla p, .regla li { font-size: 10.5pt; line-height: 1.45; }
+      .regla ul { list-style: none; }
+      .regla li { padding-left: 5mm; position: relative; margin-top: 1.2mm; }
+      .regla li::before { content: ""; position: absolute; left: 0; top: 2mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--sol); }
+      .ejemplo { background: #ffffff14; border-radius: 4mm; padding: 4mm 5mm; }
+      .ejemplo table { width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 10pt; }
+      .ejemplo td { padding: 1mm 0; }
+      .ejemplo td:last-child { text-align: right; font-weight: 700; }
+      .ejemplo tr.total td { border-top: 1.5px solid #fff6; padding-top: 2mm; font: 900 14pt Rubik; color: var(--sol); }
+      .ejemplo .ahorro { margin-top: 2mm; font-size: 9.5pt; color: #cfcdf5; }
+
+      /* ---------- Tabla por mayor ---------- */
+      .tabla { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 8mm; background: #fff; border-radius: 6mm; overflow: hidden; border: 2.5px solid var(--tinta); }
+      .tabla th, .tabla td { padding: 3.6mm 4mm; text-align: center; font-size: 11pt; border-bottom: 1px solid var(--hueso); }
+      .tabla thead th { color: #fff; font: 800 11.5pt Rubik; line-height: 1.2; }
+      .tabla thead th small { display: block; font: 500 9pt Onest; opacity: 0.9; }
+      .tabla thead th:first-child { background: var(--tinta); text-align: left; }
+      .tabla thead th.p { background: var(--p); }
+      .tabla thead th.m { background: var(--m); }
+      .tabla thead th.g { background: var(--g); }
+      .tabla tbody th { text-align: left; font: 800 12pt Rubik; }
+      .tabla tbody th small { display: block; font: 500 9pt Onest; color: var(--tinta-suave); }
+      .tabla td { font: 700 12.5pt Rubik; }
+      .tabla tbody tr:nth-child(even) { background: #faf7f2; }
+      .tabla tbody tr:last-child th, .tabla tbody tr:last-child td { border-bottom: 0; }
+      .regalo { display: inline-block; margin-top: 1mm; background: var(--rojo); color: #fff; font: 800 8.5pt Rubik; border-radius: 99px; padding: 0.8mm 2.6mm; }
+      .tabla tr.unidad { background: var(--menta) !important; }
+      .notas { margin-top: 7mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+      .nota { background: #fff; border-radius: 5mm; padding: 4.5mm; border: 2px solid var(--hueso); font-size: 10pt; line-height: 1.4; }
+      .nota b.n { display: inline-grid; place-items: center; width: 8mm; height: 8mm; border-radius: 50%; background: var(--sol); font: 900 12pt Rubik; margin-bottom: 2mm; }
+
+      /* ---------- Pack 360 ---------- */
+      .pack-top { display: grid; grid-template-columns: 1fr 78mm; gap: 6mm; align-items: center; margin-top: 6mm; }
+      .pack-top img { width: 78mm; }
+      .incluye { list-style: none; margin-top: 4mm; }
+      .incluye li { background: #fff; border-radius: 4mm; padding: 3mm 4mm; margin-bottom: 3mm; font-size: 11pt; border-left: 6px solid var(--pack); }
+      .incluye li b { font-family: Rubik; }
+      .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 6mm; }
+      .pk { background: #fff; border: 2.5px solid var(--pack); box-shadow: 0 5px 0 var(--pack); border-radius: 6mm; padding: 5mm 4mm; text-align: center; }
+      .pk .peso { font: 800 12pt Rubik; background: var(--pack); color: #fff; border-radius: 99px; padding: 1.4mm 3mm; display: inline-block; }
+      .pk .precio { font-size: 32pt; font-weight: 900; color: var(--pack); margin: 3mm 0 1mm; }
+      .pk p { font-size: 10pt; line-height: 1.35; color: var(--tinta-suave); }
+      .pasos { margin-top: 8mm; background: var(--tinta); color: #fff; border-radius: 6mm; padding: 6mm 7mm; }
+      .pasos h3 { font-size: 15pt; font-weight: 900; color: var(--sol); }
+      .pasos ol { list-style: none; counter-reset: paso; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 4mm; }
+      .pasos li { counter-increment: paso; font-size: 10.5pt; line-height: 1.45; }
+      .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 9mm; height: 9mm; border-radius: 50%; background: var(--sol); color: var(--tinta); font: 900 13pt Rubik; margin-bottom: 2mm; }
+      .pasos li b { color: #fff; font-family: Rubik; }
+
+      /* ---------- Qué es ---------- */
+      .beneficios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm; margin-top: 7mm; }
+      .bf { background: #fff; border-radius: 5mm; padding: 5mm; border: 2px solid var(--hueso); display: flex; gap: 4mm; align-items: flex-start; }
+      .bf .ic { flex: none; width: 13mm; height: 13mm; border-radius: 4mm; background: var(--menta); display: grid; place-items: center; font: 900 13pt Rubik; color: var(--rojo); }
+      .bf h3 { font-size: 13pt; font-weight: 800; }
+      .bf p { font-size: 10pt; color: var(--tinta-suave); line-height: 1.4; margin-top: 1mm; }
+      .comp { width: 100%; border-collapse: collapse; margin-top: 4mm; background: #fff; border-radius: 5mm; overflow: hidden; }
+      .comp th, .comp td { padding: 3mm 4mm; text-align: center; font-size: 10.5pt; border-bottom: 1px solid var(--hueso); }
+      .comp thead th { color: #fff; font: 800 11pt Rubik; }
+      .comp thead th:first-child { background: var(--tinta); text-align: left; }
+      .comp tbody th { text-align: left; font-weight: 700; }
+      .comp td { font: 700 11.5pt Rubik; }
+      .h-sec { font: 900 16pt Rubik; margin-top: 8mm; }
+      .letra-chica { font-size: 8.8pt; color: var(--tinta-suave); line-height: 1.45; margin-top: 4mm; }
+
+      /* ---------- Comprar ---------- */
+      .pasos-compra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 7mm; }
+      .pc { background: #fff; border-radius: 5mm; padding: 5mm; border: 2px solid var(--hueso); }
+      .pc b.n { display: grid; place-items: center; width: 10mm; height: 10mm; border-radius: 50%; background: var(--rojo); color: #fff; font: 900 14pt Rubik; margin-bottom: 3mm; }
+      .pc h3 { font-size: 13pt; font-weight: 800; }
+      .pc p { font-size: 10pt; color: var(--tinta-suave); line-height: 1.4; margin-top: 1mm; }
+      .cuenta { margin-top: 7mm; background: var(--tinta); color: #fff; border-radius: 6mm; padding: 6mm 7mm; display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+      .cuenta h3 { font-size: 13pt; color: var(--sol); font-weight: 800; }
+      .cuenta .dato { font: 800 17pt Rubik; letter-spacing: 0.02em; margin-top: 1.5mm; }
+      .cuenta p { font-size: 9.5pt; color: #cfcdf5; margin-top: 1mm; }
+      .envio { margin-top: 5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+      .envio div { background: var(--menta); border-radius: 5mm; padding: 4.5mm 5mm; }
+      .envio b { font: 900 18pt Rubik; display: block; }
+      .envio span { font-size: 10pt; color: var(--tinta-suave); }
+      .contacto { margin-top: 5mm; display: grid; grid-template-columns: 1.25fr 1fr; gap: 4mm; }
+      .contacto > div { background: #fff; border-radius: 5mm; padding: 5mm; border: 2px solid var(--hueso); }
+      .contacto h3 { font-size: 13pt; font-weight: 800; margin-bottom: 2mm; }
+      .contacto ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 4mm; }
+      .contacto li { font: 700 11.5pt Rubik; }
+      .contacto p { font-size: 10.5pt; line-height: 1.6; }
+      .contacto p b { font-family: Rubik; }
+      .mascota { position: absolute; right: 12mm; bottom: 16mm; height: 52mm; }
+      .doctor { position: absolute; right: 14mm; bottom: 16mm; height: 62mm; }
+      .firma { position: absolute; left: 14mm; bottom: 24mm; width: 120mm; font: 800 15pt Rubik; line-height: 1.3; color: var(--pino); }
+      .firma small { display: block; font: 500 10.5pt Onest; color: var(--tinta-suave); margin-top: 1mm; }
+    </style>
+  </head>
+  <body>
+    <!-- 1. PORTADA -->
+    <section class="pagina portada">
+      <div class="arriba">
+        <img class="logo" src="../../public/images/logo-tilin.webp" alt="Tilín FL" />
+        <img class="sello" src="../../public/images/plop-sello.webp" alt="Un producto del Dr. Plop" />
+      </div>
+      <div class="titulo">
+        <p class="antes">Catálogo 2027 · Corporación Plop</p>
+        <h1>Antipulgas para perros en 1 pastilla</h1>
+        <p class="sub">Elimina <b>pulgas, garrapatas, ácaros y sarna</b>. Hace efecto en <b>4 horas</b> y protege hasta <b>3 meses</b>.</p>
+      </div>
+      <div class="cajas">
+        <img src="../../public/images/tilin-pequeno.webp" alt="" />
+        <img src="../../public/images/tilin-mediano.webp" alt="" />
+        <img src="../../public/images/tilin-grande.webp" alt="" />
+      </div>
+      <div class="vigencia">
+        <div><b>Precios válidos hasta el 31 de enero del 2027</b><span>Envíos a todo el Perú · Pago por transferencia BCP</span></div>
+        <span class="tag">Desde S/ 25</span>
+      </div>
+      <div class="abajo"><span>RUC 20477854215</span><span>draugustodurand.com</span></div>
+    </section>
+
+    <!-- 2. ELIGE POR PESO + CÓMO FUNCIONA EL PRECIO -->
+    <section class="pagina">
+      <div class="cabecera"><img src="../../public/images/logo-tilin.webp" alt="" /><span>Catálogo 2027<br />Precios hasta el 31/01/2027</span></div>
+      <h2>Elige según el peso de tu perro<small>1 pastilla masticable = hasta 3 meses de protección. Precios por pastilla.</small></h2>
+      <div class="tallas">
+        <div class="talla" style="--c: var(--p)">
+          <img src="../../public/images/tilin-pequeno.webp" alt="" />
+          <div><span class="peso">4.5 a 10 kg</span><h3>Tilin FL Pequeño</h3><p>Para perros pequeños. Una pastilla cada 3 meses.</p></div>
+          <div class="precios"><div class="precio">S/ 35 <small>c/u</small></div><div class="mayor">Por mayor<b>S/ 25 c/u</b></div></div>
+        </div>
+        <div class="talla" style="--c: var(--m)">
+          <img src="../../public/images/tilin-mediano.webp" alt="" />
+          <div><span class="peso">10 a 20 kg</span><h3>Tilin FL Mediano</h3><p>Para perros medianos. Una pastilla cada 3 meses.</p></div>
+          <div class="precios"><div class="precio">S/ 40 <small>c/u</small></div><div class="mayor">Por mayor<b>S/ 27.50 c/u</b></div></div>
+        </div>
+        <div class="talla" style="--c: var(--g)">
+          <img src="../../public/images/tilin-grande.webp" alt="" />
+          <div><span class="peso">20 a 40 kg</span><h3>Tilin FL Grande</h3><p>Para perros grandes. Una pastilla cada 3 meses.</p></div>
+          <div class="precios"><div class="precio">S/ 45 <small>c/u</small></div><div class="mayor">Por mayor<b>S/ 30 c/u</b></div></div>
+        </div>
+      </div>
+      <div class="regla">
+        <div>
+          <h3>¿Cuándo pago precio por mayor?</h3>
+          <ul>
+            <li>Desde <b>6 pastillas</b> en total.</li>
+            <li><b>Puedes mezclar tamaños</b>: 2 pequeños + 2 medianos + 2 grandes ya son 6.</li>
+            <li>Con menos de 6 pastillas pagas el precio por unidad.</li>
+            <li>Desde 12 docenas en total: <b>te regalamos docenas</b> (ver página siguiente).</li>
+          </ul>
+        </div>
+        <div class="ejemplo">
+          <h3>Ejemplo: 3 de cada tamaño</h3>
+          <table>
+            <tr><td>3 Pequeños × S/ 25</td><td>S/ 75.00</td></tr>
+            <tr><td>3 Medianos × S/ 27.50</td><td>S/ 82.50</td></tr>
+            <tr><td>3 Grandes × S/ 30</td><td>S/ 90.00</td></tr>
+            <tr class="total"><td>9 pastillas</td><td>S/ 247.50</td></tr>
+          </table>
+          <p class="ahorro">Por unidad te costarían S/ 360. Ahorras S/ 112.50.</p>
+        </div>
+      </div>
+      <div class="pie"><span>Pedidos por WhatsApp: <b>984 455 040</b> · <b>969 780 198</b></span><span>2</span></div>
+    </section>
+
+    <!-- 3. TABLA POR MAYOR -->
+    <section class="pagina">
+      <div class="cabecera"><img src="../../public/images/logo-tilin.webp" alt="" /><span>Catálogo 2027<br />Precios hasta el 31/01/2027</span></div>
+      <h2>Precios por mayor<small>Total a pagar según la cantidad. Desde 6 pastillas, todas a precio por mayor.</small></h2>
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Cantidad</th>
+            <th class="p">Pequeño<small>4.5 a 10 kg</small></th>
+            <th class="m">Mediano<small>10 a 20 kg</small></th>
+            <th class="g">Grande<small>20 a 40 kg</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="unidad"><th>1 pastilla<small>Precio por unidad</small></th><td>S/ 35</td><td>S/ 40</td><td>S/ 45</td></tr>
+          <tr><th>Precio por mayor<small>Por pastilla, desde 6</small></th><td>S/ 25</td><td>S/ 27.50</td><td>S/ 30</td></tr>
+          <tr><th>6 pastillas</th><td>S/ 150</td><td>S/ 165</td><td>S/ 180</td></tr>
+          <tr><th>12 pastillas<small>1 docena</small></th><td>S/ 300</td><td>S/ 330</td><td>S/ 360</td></tr>
+          <tr><th>72 pastillas<small>6 docenas</small></th><td>S/ 1,800</td><td>S/ 1,980</td><td>S/ 2,160</td></tr>
+          <tr><th>144 pastillas<small>12 docenas</small><span class="regalo">+1 docena de regalo</span></th><td>S/ 3,600</td><td>S/ 3,960</td><td>S/ 4,320</td></tr>
+          <tr><th>288 pastillas<small>24 docenas</small><span class="regalo">+4 docenas de regalo</span></th><td>S/ 7,200</td><td>S/ 7,920</td><td>S/ 8,640</td></tr>
+          <tr><th>600 pastillas<small>50 docenas</small><span class="regalo">+10 docenas de regalo</span></th><td>S/ 15,000</td><td>S/ 16,500</td><td>S/ 18,000</td></tr>
+        </tbody>
+      </table>
+      <div class="notas">
+        <div class="nota"><b class="n">1</b><br /><b>Mezcla tamaños.</b> Las cantidades se suman entre pequeño, mediano y grande, y cada pastilla se cobra a su precio por mayor.</div>
+        <div class="nota"><b class="n">2</b><br /><b>Regalos.</b> Al llegar a 12, 24 o 50 docenas (sumando tamaños) recibes las docenas de regalo indicadas.</div>
+        <div class="nota"><b class="n">3</b><br /><b>Ideal para veterinarias</b>, pet shops, albergues y revendedores.</div>
+      </div>
+      <div class="pie"><span>Pedidos por WhatsApp: <b>984 455 040</b> · <b>969 780 198</b></span><span>3</span></div>
+    </section>
+
+    <!-- 4. PACK 360 -->
+    <section class="pagina">
+      <div class="cabecera"><img src="../../public/images/logo-tilin.webp" alt="" /><span>Catálogo 2027<br />Precios hasta el 31/01/2027</span></div>
+      <div class="pack-top">
+        <div>
+          <h2>Pack 360°<small>Protección por dentro y por fuera, hasta 3 meses.</small></h2>
+          <ul class="incluye">
+            <li><b>1 pastilla antipulgas</b>: pulgas, garrapatas y ácaros (por fuera).</li>
+            <li><b>Pastillas antiparasitarias</b>: parásitos internos (por dentro). La cantidad va según el peso.</li>
+          </ul>
+        </div>
+        <img src="../../public/images/tilin-pack360.webp" alt="Pack 360° Tilin FL" />
+      </div>
+      <div class="packs">
+        <div class="pk"><span class="peso">4.5 a 10 kg</span><div class="precio num">S/ 45</div><p>1 antipulgas<br />+ 1 antiparasitaria</p></div>
+        <div class="pk"><span class="peso">10 a 20 kg</span><div class="precio num">S/ 50</div><p>1 antipulgas<br />+ 2 antiparasitarias</p></div>
+        <div class="pk"><span class="peso">20 a 40 kg</span><div class="precio num">S/ 60</div><p>1 antipulgas<br />+ 4 antiparasitarias</p></div>
+      </div>
+      <div class="pasos">
+        <h3>¿Cómo se da el Pack 360°?</h3>
+        <ol>
+          <li><b>En la mañana, en ayunas:</b> da la pastilla antipulgas antes de la primera comida.</li>
+          <li><b>En la tarde, antes de comer:</b> da todas las antiparasitarias del pack (1, 2 o 4 según el peso).</li>
+          <li><b>Listo:</b> tu perro queda protegido contra pulgas, garrapatas, ácaros y parásitos internos hasta por 3 meses.</li>
+        </ol>
+      </div>
+      <div class="pie"><span>Pedidos por WhatsApp: <b>984 455 040</b> · <b>969 780 198</b></span><span>4</span></div>
+    </section>
+
+    <!-- 5. QUÉ ES TILIN FL -->
+    <section class="pagina">
+      <div class="cabecera"><img src="../../public/images/logo-tilin.webp" alt="" /><span>Catálogo 2027<br />Precios hasta el 31/01/2027</span></div>
+      <h2>¿Por qué Tilin FL?<small>Tableta masticable de uso veterinario con Fluralaner y Silimarina.</small></h2>
+      <div class="beneficios">
+        <div class="bf"><span class="ic">4h</span><div><h3>Actúa rápido</h3><p>Empieza a eliminar pulgas y garrapatas a las 4 horas.</p></div></div>
+        <div class="bf"><span class="ic">3m</span><div><h3>Dura hasta 3 meses</h3><p>Una sola pastilla protege durante 3 meses.</p></div></div>
+        <div class="bf"><span class="ic">4×</span><div><h3>Pulgas, garrapatas, ácaros y sarna</h3><p>Una sola pastilla contra los 4 parásitos más comunes de la piel.</p></div></div>
+        <div class="bf"><span class="ic">+</span><div><h3>Cuida el hígado</h3><p>Incluye Silimarina, un protector hepático que ayuda a su digestión y bienestar.</p></div></div>
+      </div>
+      <p class="h-sec">Cada tableta contiene</p>
+      <table class="comp">
+        <thead><tr><th>Ingrediente</th><th style="background: var(--p)">Pequeño · 4.5 a 10 kg</th><th style="background: var(--m)">Mediano · 10 a 20 kg</th><th style="background: var(--g)">Grande · 20 a 40 kg</th></tr></thead>
+        <tbody>
+          <tr><th>Fluralaner</th><td>250 mg</td><td>560 mg</td><td>1000 mg</td></tr>
+          <tr><th>Silimarina</th><td>50 mg</td><td>100 mg</td><td>200 mg</td></tr>
+          <tr><th>Excipientes c.s.p.</th><td>2 g</td><td>4 g</td><td>6 g</td></tr>
+        </tbody>
+      </table>
+      <p class="letra-chica">
+        Elimina pulgas (<i>Ctenocephalides felis</i>, <i>C. canis</i>); garrapatas (<i>Rhipicephalus sanguineus</i>, <i>Ixodes ricinus</i>, <i>I. hexagonus</i>,
+        <i>I. scapularis</i>, <i>I. holocyclus</i>, <i>Dermacentor reticulatus</i>) y ácaros de la piel (<i>Demodex</i>, <i>Sarcoptes scabiei</i> var. <i>canis</i>,
+        <i>Otodectes cynotis</i>). Uso veterinario. Si el perro está entre dos tamaños, consulta con tu vendedora o tu veterinario.
+      </p>
+      <img class="doctor" src="../../public/images/imgDocPix.png" alt="" />
+      <p class="firma">Un producto del Dr. Plop<small>Corporación Plop · Productos profesionales para plagas, pulgas, garrapatas y ácaros.</small></p>
+      <div class="pie"><span>Pedidos por WhatsApp: <b>984 455 040</b> · <b>969 780 198</b></span><span>5</span></div>
+    </section>
+
+    <!-- 6. CÓMO COMPRAR -->
+    <section class="pagina">
+      <div class="cabecera"><img src="../../public/images/logo-tilin.webp" alt="" /><span>Catálogo 2027<br />Precios hasta el 31/01/2027</span></div>
+      <h2>¿Cómo comprar?<small>Envíos a todo el Perú, de lunes a viernes.</small></h2>
+      <div class="pasos-compra">
+        <div class="pc"><b class="n">1</b><h3>Escríbenos</h3><p>Por WhatsApp, con el tamaño y la cantidad que quieres. También puedes armar tu pedido en draugustodurand.com.</p></div>
+        <div class="pc"><b class="n">2</b><h3>Paga</h3><p>Transfiere o deposita a nuestra cuenta BCP y envía la captura del pago.</p></div>
+        <div class="pc"><b class="n">3</b><h3>Recibe</h3><p>Despachamos tu pedido y te avisamos cuando sale.</p></div>
+      </div>
+      <div class="cuenta">
+        <div><h3>Cuenta BCP Soles</h3><div class="dato">1939397924022</div><p>Transferencia o depósito en BCP</p></div>
+        <div><h3>Cuenta interbancaria (CCI)</h3><div class="dato">00219300939792402218</div><p>Desde otros bancos</p></div>
+      </div>
+      <div class="envio">
+        <div><b>18 a 36 horas</b><span>Lima Metropolitana</span></div>
+        <div><b>24 a 48 horas</b><span>Lima no metropolitana y provincias</span></div>
+      </div>
+      <div class="contacto">
+        <div>
+          <h3>Ventas por WhatsApp</h3>
+          <ul><li>984 455 040</li><li>969 780 198</li><li>963 195 119</li><li>967 810 477</li><li>952 426 219</li></ul>
+        </div>
+        <div>
+          <h3>Contacto</h3>
+          <p><b>Dr. Augusto Durand</b> · 998 879 880<br />corporacionplopperusac@gmail.com<br />Facebook, Instagram y TikTok: <b>@TilinFlperu</b></p>
+        </div>
+      </div>
+      <img class="mascota" src="../../public/images/mascota.webp" alt="" />
+      <p class="firma">¿Dudas sobre qué tamaño elegir?<small>Escríbenos con el peso de tu perro y te ayudamos.</small></p>
+      <div class="pie"><span>draugustodurand.com · RUC 20477854215</span><span>6</span></div>
+    </section>
+  </body>
+</html>

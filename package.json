@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "check": "npm run lint && npm run test && npm run build",
-    "og": "node recursos/og/generar.mjs"
+    "og": "node recursos/og/generar.mjs",
+    "catalogo": "node recursos/catalogo/generar.mjs"
   },
   "engines": {
     "node": ">=20"
