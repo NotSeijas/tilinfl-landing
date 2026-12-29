@@ -1,6 +1,8 @@
 // Genera public/catalogo/catalogo-tilin-fl.pdf desde recursos/catalogo/catalogo.html con Chrome sin ventana.
 // Uso: npm run catalogo   (necesita npm install para las fuentes de node_modules/@fontsource)
 // Después, las imágenes de /catalogo (pagina-N.webp y portada.jpg) se sacan de ese PDF.
+// Al publicar un catálogo nuevo, cambia el ?v= de las imágenes y del PDF en catalogo/index.html
+// para que los navegadores no sigan mostrando la versión guardada.
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
