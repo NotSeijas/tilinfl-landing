@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Catálogo Tilin FL en PDF (A4, 6 páginas).
+  Catálogo Tilin FL en PDF (A4, 7 páginas).
   Se genera con:  npm run catalogo   (abre esta página en Chrome sin ventana y guarda
   public/catalogo/catalogo-tilin-fl.pdf). Los precios deben coincidir con src/data/catalogo.js.
 -->
@@ -78,28 +78,52 @@
       .pie b { color: var(--sol); }
 
       /* ---------- Portada ---------- */
-      .portada { background: var(--pino); color: #fff; padding: 0; }
-      .portada .arriba { padding: 13mm 14mm 0; display: flex; justify-content: space-between; align-items: flex-start; }
-      .portada .logo { width: 82mm; background: #fff; border-radius: 9mm; padding: 4mm 6mm; }
-      .portada .sello { width: 30mm; border-radius: 50%; }
-      .portada .titulo { padding: 10mm 14mm 0; }
-      .portada .titulo p.antes { font: 800 13pt Rubik; letter-spacing: 0.18em; color: var(--sol); text-transform: uppercase; }
-      .portada h1 { font-size: 54pt; font-weight: 900; line-height: 0.95; margin-top: 2mm; }
-      .portada .sub { font: 500 15pt Onest; margin-top: 5mm; max-width: 150mm; line-height: 1.35; color: #e7e5ff; }
-      .portada .sub b { color: #fff; }
-      .portada .cajas { display: flex; justify-content: center; align-items: flex-end; gap: 6mm; margin-top: 9mm; }
-      .portada .cajas img { height: 80mm; filter: drop-shadow(0 6px 10px #0007); }
-      .portada .cajas img:nth-child(2) { height: 88mm; }
-      .portada .vigencia {
-        position: absolute; left: 14mm; right: 14mm; bottom: 30mm;
-        background: var(--sol); color: var(--tinta);
-        border-radius: 6mm; padding: 5mm 7mm;
-        display: flex; align-items: center; justify-content: space-between;
+      .portada {
+        color: #fff; padding: 12mm 14mm 9mm;
+        background: radial-gradient(120mm 120mm at 50% 63%, #3a3591 0%, #1d1950 62%, #15123c 100%);
       }
-      .portada .vigencia b { font: 900 19pt Rubik; display: block; }
-      .portada .vigencia span { font: 500 11pt Onest; }
-      .portada .vigencia .tag { font: 800 11pt Rubik; background: var(--tinta); color: var(--sol); border-radius: 99px; padding: 2.5mm 5mm; white-space: nowrap; }
-      .portada .abajo { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 14mm 10mm; display: flex; justify-content: space-between; font: 700 10.5pt Onest; color: #cfcdf5; }
+      .portada .arriba { display: flex; justify-content: space-between; align-items: center; }
+      .portada .logo { width: 66mm; background: #fff; border-radius: 8mm; padding: 3mm 5mm; }
+      .portada .sello { width: 26mm; border-radius: 50%; box-shadow: 0 0 0 1.5mm #ffffff22; }
+      .portada .antes { margin-top: 9mm; font: 800 12pt Rubik; letter-spacing: 0.22em; color: var(--sol); text-transform: uppercase; }
+      .portada h1 { font-size: 50pt; font-weight: 900; line-height: 0.98; margin-top: 2mm; letter-spacing: -0.01em; }
+      .portada h1 em { font-style: normal; color: var(--sol); }
+      .portada .sub { font: 500 14pt Onest; margin-top: 4mm; line-height: 1.35; color: #e7e5ff; max-width: 165mm; }
+      .portada .sub b { color: #fff; }
+      .portada .heroe { position: relative; flex: 1; display: flex; justify-content: center; align-items: center; margin: 2mm 0; }
+      .portada .halo { position: absolute; width: 112mm; height: 112mm; border-radius: 50%; background: var(--sol); top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 5mm #f6c44533, 0 0 0 11mm #f6c44518; }
+      .portada .cajas { position: relative; display: flex; align-items: flex-end; gap: 3mm; }
+      .portada .cajas img { height: 76mm; filter: drop-shadow(0 5mm 4mm #0008); }
+      .portada .cajas img:nth-child(2) { height: 86mm; }
+      .portada .dato { position: absolute; width: 31mm; height: 31mm; border-radius: 50%; background: #fff; color: var(--tinta); display: grid; place-content: center; text-align: center; box-shadow: 0 2mm 0 var(--rojo); }
+      .portada .dato b { font: 900 21pt Rubik; line-height: 1; }
+      .portada .dato span { font: 700 8.5pt Onest; line-height: 1.15; margin-top: 1mm; }
+      .portada .dato.d1 { left: 2mm; top: 8mm; }
+      .portada .dato.d2 { right: 2mm; top: 22mm; }
+      .portada .dato.d3 { left: 8mm; bottom: 4mm; background: var(--rojo); color: #fff; box-shadow: 0 2mm 0 #7a0c2f; }
+      .portada .lineas { display: flex; gap: 3mm; justify-content: center; }
+      .portada .lineas span { white-space: nowrap; font: 700 10.5pt Rubik; border: 1.5px solid #ffffff55; border-radius: 99px; padding: 1.6mm 4.5mm; color: #e7e5ff; }
+      .portada .lineas span b { color: var(--sol); }
+      .portada .vigencia { margin-top: 5mm; background: var(--sol); color: var(--tinta); border-radius: 6mm; padding: 4.5mm 7mm; display: flex; align-items: center; justify-content: space-between; gap: 5mm; }
+      .portada .vigencia b { font: 900 17pt Rubik; display: block; }
+      .portada .vigencia span { font: 500 10.5pt Onest; }
+      .portada .vigencia .tag { font: 800 10.5pt Rubik; background: var(--tinta); color: var(--sol); border-radius: 99px; padding: 2.5mm 5mm; white-space: nowrap; }
+      .portada .abajo { margin-top: 5mm; display: flex; justify-content: space-between; font: 700 10pt Onest; color: #cfcdf5; }
+
+      /* ---------- Matax ---------- */
+      .matax-top { display: grid; grid-template-columns: 1fr 36mm; gap: 6mm; align-items: center; }
+      .matax-top img { width: 36mm; }
+      .mx { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; margin-top: 5mm; }
+      .mx .prod { background: #fff; border-radius: 6mm; overflow: hidden; border: 2.5px solid var(--c); box-shadow: 0 5px 0 var(--c); }
+      .mx .prod img { width: 100%; height: 58mm; object-fit: cover; object-position: 50% 80%; display: block; }
+      .mx .prod div { padding: 4mm 5mm 5mm; }
+      .mx h3 { font-size: 16pt; font-weight: 900; }
+      .mx p { font-size: 10pt; color: var(--tinta-suave); line-height: 1.4; margin-top: 1mm; }
+      .mx .precio { font-size: 26pt; font-weight: 900; color: var(--c); margin-top: 2mm; }
+      .mx .precio small { font: 700 10pt Onest; color: var(--tinta-suave); }
+      .tabla.mt { margin-top: 6mm; }
+      .tabla thead th.cu { background: #2f5fc4; }
+      .tabla thead th.ho { background: #e0731f; }
 
       /* ---------- Elige por peso ---------- */
       .tallas { display: flex; flex-direction: column; gap: 4.5mm; margin-top: 6mm; }
@@ -221,21 +245,26 @@
         <img class="logo" src="../../public/images/logo-tilin.webp" alt="Tilín FL" />
         <img class="sello" src="../../public/images/plop-sello.webp" alt="Un producto del Dr. Plop" />
       </div>
-      <div class="titulo">
-        <p class="antes">Catálogo 2027 · Corporación Plop</p>
-        <h1>Antipulgas para perros en 1 pastilla</h1>
-        <p class="sub">Elimina <b>pulgas, garrapatas, ácaros y sarna</b>. Hace efecto en <b>4 horas</b> y protege hasta <b>3 meses</b>.</p>
+      <p class="antes">Catálogo 2027</p>
+      <h1>Antipulgas para perros <em>en 1 pastilla</em></h1>
+      <p class="sub">Elimina <b>pulgas, garrapatas, ácaros y sarna</b>. Masticable, de uso veterinario.</p>
+      <div class="heroe">
+        <div class="halo"></div>
+        <div class="cajas">
+          <img src="../../public/images/tilin-pequeno.webp" alt="" />
+          <img src="../../public/images/tilin-mediano.webp" alt="" />
+          <img src="../../public/images/tilin-grande.webp" alt="" />
+        </div>
+        <div class="dato d1"><b>4 h</b><span>empieza<br />a actuar</span></div>
+        <div class="dato d2"><b>3 meses</b><span>de protección</span></div>
+        <div class="dato d3"><b>S/ 25</b><span>c/u por mayor</span></div>
       </div>
-      <div class="cajas">
-        <img src="../../public/images/tilin-pequeno.webp" alt="" />
-        <img src="../../public/images/tilin-mediano.webp" alt="" />
-        <img src="../../public/images/tilin-grande.webp" alt="" />
-      </div>
+      <div class="lineas"><span><b>Tilin FL</b> 3 tamaños</span><span><b>Pack 360°</b> dentro y fuera</span><span><b>Matax</b> para la casa</span></div>
       <div class="vigencia">
         <div><b>Precios válidos hasta el 31 de enero del 2027</b><span>Envíos a todo el Perú · Pago por transferencia BCP</span></div>
-        <span class="tag">Desde S/ 25</span>
+        <span class="tag">draugustodurand.com</span>
       </div>
-      <div class="abajo"><span>WhatsApp: 984 455 040 · 969 780 198 · 963 195 119 · 967 810 477</span><span>draugustodurand.com</span></div>
+      <div class="abajo"><span>WhatsApp: 984 455 040 · 969 780 198 · 963 195 119 · 967 810 477</span><span>RUC 20477854215</span></div>
     </section>
 
     <!-- 2. ELIGE POR PESO + CÓMO FUNCIONA EL PRECIO -->
@@ -344,7 +373,35 @@
       <div class="pie"><span>WhatsApp ventas: <b>984 455 040</b> · <b>969 780 198</b> · <b>963 195 119</b> · <b>967 810 477</b></span><span>4</span></div>
     </section>
 
-    <!-- 5. QUÉ ES TILIN FL -->
+    <!-- 5. MATAX -->
+    <section class="pagina">
+      <div class="cabecera"><img src="../../public/images/logo-tilin.webp" alt="" /><span>Catálogo 2027<br />Precios hasta el 31/01/2027</span></div>
+      <div class="matax-top">
+        <h2>Matax, para la casa<small>Insecticidas en spray de 180 ml, del mismo laboratorio del Dr. Plop. Fáciles de usar: apuntas y rocías.</small></h2>
+        <img src="../../recursos/originales/matax.png" alt="Matax" />
+      </div>
+      <div class="mx">
+        <div class="prod" style="--c: #2f5fc4">
+          <img src="../../public/images/cucarachas.webp" alt="Matax Mata Cucarachas" />
+          <div><h3>Mata Cucarachas</h3><p>Elimina cucarachas adultas y larvas, e inhibe su reproducción.</p><div class="precio num">S/ 9.90 <small>c/u · spray 180 ml</small></div></div>
+        </div>
+        <div class="prod" style="--c: #e0731f">
+          <img src="../../public/images/hormigas.webp" alt="Matax Mata Hormigas" />
+          <div><h3>Mata Hormigas</h3><p>Controla colonias de hormigas con protección duradera.</p><div class="precio num">S/ 9.90 <small>c/u · spray 180 ml</small></div></div>
+        </div>
+      </div>
+      <table class="tabla mt">
+        <thead><tr><th>Cantidad</th><th class="cu">Mata Cucarachas</th><th class="ho">Mata Hormigas</th></tr></thead>
+        <tbody>
+          <tr><th>1 unidad</th><td>S/ 9.90</td><td>S/ 9.90</td></tr>
+          <tr><th>6 unidades</th><td>S/ 59.40</td><td>S/ 59.40</td></tr>
+          <tr><th>12 unidades<small>1 docena</small></th><td>S/ 118.80</td><td>S/ 118.80</td></tr>
+        </tbody>
+      </table>
+      <div class="pie"><span>WhatsApp ventas: <b>984 455 040</b> · <b>969 780 198</b> · <b>963 195 119</b> · <b>967 810 477</b></span><span>5</span></div>
+    </section>
+
+    <!-- 6. QUÉ ES TILIN FL -->
     <section class="pagina">
       <div class="cabecera"><img src="../../public/images/logo-tilin.webp" alt="" /><span>Catálogo 2027<br />Precios hasta el 31/01/2027</span></div>
       <h2>¿Por qué Tilin FL?<small>Tableta masticable de uso veterinario con Fluralaner y Silimarina.</small></h2>
@@ -370,10 +427,10 @@
       </p>
       <img class="doctor" src="../../public/images/imgDocPix.png" alt="" />
       <p class="firma">Un producto del Dr. Plop<small>Corporación Plop · Productos profesionales para plagas, pulgas, garrapatas y ácaros.</small></p>
-      <div class="pie"><span>WhatsApp ventas: <b>984 455 040</b> · <b>969 780 198</b> · <b>963 195 119</b> · <b>967 810 477</b></span><span>5</span></div>
+      <div class="pie"><span>WhatsApp ventas: <b>984 455 040</b> · <b>969 780 198</b> · <b>963 195 119</b> · <b>967 810 477</b></span><span>6</span></div>
     </section>
 
-    <!-- 6. CÓMO COMPRAR -->
+    <!-- 7. CÓMO COMPRAR -->
     <section class="pagina">
       <div class="cabecera"><img src="../../public/images/logo-tilin.webp" alt="" /><span>Catálogo 2027<br />Precios hasta el 31/01/2027</span></div>
       <h2>¿Cómo comprar?<small>Envíos a todo el Perú, de lunes a viernes.</small></h2>
@@ -402,7 +459,7 @@
       </div>
       <img class="mascota" src="../../public/images/mascota.webp" alt="" />
       <p class="firma">¿Dudas sobre qué tamaño elegir?<small>Escríbenos con el peso de tu perro y te ayudamos.</small></p>
-      <div class="pie"><span>draugustodurand.com · RUC 20477854215</span><span>6</span></div>
+      <div class="pie"><span>draugustodurand.com · RUC 20477854215</span><span>7</span></div>
     </section>
   </body>
 </html>
